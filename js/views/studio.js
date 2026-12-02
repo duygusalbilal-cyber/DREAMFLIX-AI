@@ -19,10 +19,10 @@ const KINDS = [
 ];
 
 const SERVICES = [
-  ["Senaryo motoru (LLM)", "Hikâye analizi, bölümleme, diyalog, karakter hafızası", "no", "Aşama 3"],
-  ["Görsel üretim", "Karakter referans görselleri, kapak, sahne kareleri", "no", "Aşama 4"],
+  ["Senaryo motoru (LLM)", "Uygulama içinden hikâye → senaryo üretimi", "no", "Aşama 3"],
+  ["Sahne görselleri (Pollinations)", "Dizi sahneleri ve afişler, GitHub otomasyonuyla üretiliyor", "part", "Çalışıyor · ücretsiz kota sınırlı"],
   ["Video üretim (Veo / Runway / Kling / Luma…)", "Ortak sağlayıcı arayüzü + kuyruk", "no", "Aşama 4"],
-  ["Türkçe seslendirme (TTS)", "Karakter sesleri, duygu, altyazı", "no", "Aşama 4"],
+  ["Türkçe AI seslendirme (Edge nöral)", "Karakter sesleri, duyguya göre ton, altyazı", "ok", "Çalışıyor"],
   ["Montaj / dışa aktarma", "Zaman çizelgesi, birleştirme, HLS çıktısı", "no", "Aşama 5"],
   ["Hesap & veri (Firebase)", "Giriş, geçmiş, taslak senkronu", "wait", "Yapılandırma bekliyor"],
   ["Ödeme & kredi", "Kredi paketleri, doğrulanmış ödeme", "no", "Aşama 7"]
@@ -41,7 +41,7 @@ export async function render(app, _p, query) {
         <p>Hikâyeni yaz; yapay zekâ onu senaryoya, karakterlere, sahnelere, Türkçe seslendirmeye ve videoya dönüştürsün. Üretim servisleri bağlanana kadar hikâyelerini taslak olarak hazırlayıp saklayabilirsin.</p>
       </section>
 
-      <div class="notice" style="margin-bottom:26px"><span class="dot"></span><div><b>Üretim servisleri henüz bağlı değil.</b> DREAMFLIX şu an hiçbir yapay zekâ çıktısını taklit etmez: senaryo, görsel, video ve ses üretimi ilgili API'ler sunucu tarafına bağlandığında açılacak. Aşağıdaki taslağın o zaman doğrudan üretime gönderilebilir.</div></div>
+      <div class="notice" style="margin-bottom:26px"><span class="dot"></span><div><b>İlk AI dizi yayında: <a href="#/yapim/golgedeki-varis" style="color:#9fb8ff">Gölgedeki Varis</a>.</b> Sahne görselleri ve Türkçe seslendirme yapay zekâ ile üretildi. Uygulama içinden kendi hikâyenden otomatik üretim ise henüz bağlı değil; taslağını şimdiden kaydedebilirsin.</div></div>
 
       <h2 style="font-size:20px;margin-bottom:14px">Ne oluşturmak istiyorsun?</h2>
       <div class="chips" style="flex-wrap:wrap;margin-bottom:22px">
@@ -70,7 +70,7 @@ export async function render(app, _p, query) {
       <div class="tile" style="padding:6px 10px;overflow-x:auto;margin-bottom:30px">
         <table class="status-table"><thead><tr><th>Modül</th><th>Kapsam</th><th>Durum</th></tr></thead><tbody>
         ${SERVICES.map(([n, d, s, note]) => {
-          const st = n.startsWith("Hesap") && firebaseOn ? ["ok", "Bağlı"] : s === "wait" ? ["wait", note] : ["no", `Bağlı değil · ${note}`];
+          const st = n.startsWith("Hesap") && firebaseOn ? ["ok", "Bağlı"] : s === "ok" ? ["ok", note] : s === "part" ? ["wait", note] : s === "wait" ? ["wait", note] : ["no", `Bağlı değil · ${note}`];
           return `<tr><td><b>${esc(n)}</b></td><td style="color:var(--muted)">${esc(d)}</td><td><span class="pill ${st[0]}">${esc(st[1])}</span></td></tr>`;
         }).join("")}
         </tbody></table>
