@@ -13,6 +13,7 @@ WAIT = 4 if KEY else 17
 BUDGET = float(os.environ.get("BUDGET_MIN", "35")) * 60
 START = time.time()
 os.makedirs(OUT, exist_ok=True)
+print("POLLINATIONS_KEY:", "bulundu (anahtarlı mod)" if KEY else "YOK — anonim mod")
 s = json.load(open(f"data/series/{SERIES}.json", encoding="utf-8"))
 
 CAM = {"push": "medium close-up", "static": "medium shot", "pan-left": "wide shot", "pan-right": "wide shot",
