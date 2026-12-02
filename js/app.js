@@ -9,12 +9,14 @@ import * as browse from "./views/browse.js";
 import * as account from "./views/account.js";
 import * as me from "./views/me.js";
 import * as studio from "./views/studio.js";
+import * as vertical from "./views/vertical.js";
 
 const routes = [
   { re: /^\/$/, view: home.render, nav: "home", flush: true },
   { re: /^\/kategoriler(?:\/([\w-]+))?$/, keys: ["genre"], view: browse.render, nav: "browse" },
   { re: /^\/yapim\/([\w-]+)$/, keys: ["id"], view: detail.render, nav: "home", flush: true },
   { re: /^\/izle\/([\w-]+)$/, keys: ["id"], view: watch.render, nav: null },
+  { re: /^\/dizi\/([\w-]+)$/, keys: ["id"], view: vertical.render, nav: null },
   { re: /^\/ara$/, view: browse.renderSearch, nav: "search" },
   { re: /^\/hesap$/, view: account.render, nav: "me", flush: true },
   { re: /^\/alanim$/, view: me.render, nav: "me" },

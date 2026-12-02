@@ -55,7 +55,7 @@ export function card(t, { poster = false } = {}) {
   const meta = [t.year, t.genres.slice(0, 2).map(genreName).join(" · ")].filter(Boolean).join(" • ");
   return `<a class="card${poster ? " poster" : ""}" href="#/yapim/${esc(t.id)}" aria-label="${esc(t.title)}">
     ${imgTag(t, poster ? "poster" : "backdrop")}
-    ${t.ai ? '<span class="tag ai">AI YAPIM</span>' : ""}
+    ${t.ai ? `<span class="tag ai">${t.seriesFile ? `AI DİZİ · ${t.episodes} BÖL` : "AI YAPIM"}</span>` : ""}
     <div class="cap"><b>${esc(t.title)}</b><span>${esc(meta)}</span></div>
     ${pct ? `<div class="progress"><i style="width:${pct.toFixed(1)}%"></i></div>` : ""}
   </a>`;
@@ -88,3 +88,5 @@ export async function shareTitle(t) {
     toast("Bağlantı kopyalandı");
   } catch (e) { if (e?.name !== "AbortError") toast("Paylaşılamadı"); }
 }
+
+export const watchHref = (t) => (t.seriesFile ? `#/dizi/${t.id}` : `#/izle/${t.id}`);

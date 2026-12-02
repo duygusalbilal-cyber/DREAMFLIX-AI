@@ -7,7 +7,7 @@ const LS_USERS = "df_users_v1";
 const LS_SESSION = "df_session_v1";
 const dataKey = (uid) => `df_data_v1_${uid}`;
 
-const emptyData = () => ({ progress: {}, favorites: [], myList: [], history: [], projects: [], prefs: {} });
+const emptyData = () => ({ progress: {}, favorites: [], myList: [], history: [], projects: [], following: [], likes: [], seriesPos: {}, comments: {}, prefs: {} });
 
 const listeners = new Set();
 const state = { user: null, data: emptyData(), mode: "local", ready: false };
@@ -185,6 +185,23 @@ export const store = {
     return item;
   },
   deleteProject(id) { state.data.projects = (state.data.projects || []).filter((x) => x.id !== id); backend.save(true); emit(); },
+
+  /* Dikey dizi konumu */
+  getSeriesPos(id) { return state.data.seriesPos?.[id] || null; },
+  setSeriesPos(id, ep, scene) {
+    if (!state.user) return;
+    state.data.seriesPos = { ...(state.data.seriesPos || {}), [id]: { ep, scene, at: Date.now() } };
+    backend.save();
+  },
+  /* Yorumlar (Firebase bağlanana kadar yalnızca kullanıcının kendi hesabında) */
+  comments(key) { return state.data.comments?.[key] || []; },
+  addComment(key, text) {
+    if (!state.user) return null;
+    const c = { id: randomId(), name: state.user.name, text: text.slice(0, 500), at: Date.now() };
+    state.data.comments = { ...(state.data.comments || {}), [key]: [c, ...(state.data.comments?.[key] || [])] };
+    backend.save(true);
+    return c;
+  },
 
   /* Listeler */
   has(list, id) { return state.data[list].includes(id); },

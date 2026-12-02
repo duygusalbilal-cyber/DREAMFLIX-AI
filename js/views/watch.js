@@ -6,6 +6,7 @@ export async function render(app, { id }, query) {
   await loadCatalog();
   const t = getTitle(id);
   if (!t) { location.replace("#/"); return; }
+  if (t.seriesFile) { location.replace(`#/dizi/${t.id}`); return; }
   document.body.classList.add("watching");
   const p = store.getProgress(t.id);
   const startAt = query.get("bas") ? 0 : p && !p.done ? p.t : 0;

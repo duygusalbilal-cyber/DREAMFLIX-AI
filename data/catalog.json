@@ -19,6 +19,10 @@
       "name": "Mafya"
     },
     {
+      "id": "gizlikimlik",
+      "name": "Gizli Kimlik"
+    },
+    {
       "id": "gerilim",
       "name": "Gerilim"
     },
@@ -64,6 +68,37 @@
     }
   ],
   "titles": [
+    {
+      "id": "golgedeki-varis",
+      "type": "series",
+      "title": "Gölgedeki Varis",
+      "original": "Gölgedeki Varis",
+      "year": 2026,
+      "duration": 440,
+      "age": "13+",
+      "genres": [
+        "mafya",
+        "intikam",
+        "romantik",
+        "gizlikimlik",
+        "dram"
+      ],
+      "origin": "yerli",
+      "format": "vertical",
+      "ai": true,
+      "featured": true,
+      "popularity": 99,
+      "added": "2026-12-02",
+      "synopsis": "Karaköy'de sıradan bir tamirci olan Emir, yirmi yıl önce öldürülen babasının İstanbul'un en güçlü adamı olduğunu öğrenir. İntikam yemini, katilin kızına âşık olunca sınanır.",
+      "poster": "assets/art/golgedeki-varis-poster.svg",
+      "backdrop": "assets/art/golgedeki-varis-backdrop.svg",
+      "accent": "#ef3b5d",
+      "credit": "DREAMFLIX AI Orijinal — AI senaryo, AI sahne çizimleri, sentetik Türkçe ses",
+      "license": null,
+      "seriesFile": "data/series/golgedeki-varis.json",
+      "episodes": 6,
+      "sources": []
+    },
     {
       "id": "tears-of-steel",
       "type": "film",

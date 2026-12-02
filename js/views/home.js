@@ -1,6 +1,7 @@
 import { loadCatalog, byGenre, recommendations, getTitle, genreName, matchPercent } from "../catalog.js";
 import { store } from "../store.js";
-import { esc, row, icons, fmtDuration, card } from "../ui.js";
+import { esc, row, icons, fmtDuration, card, watchHref } from "../ui.js";
+import { loadSeries } from "./vertical.js";
 
 export async function render(app) {
   const cat = await loadCatalog();
@@ -65,7 +66,7 @@ export async function render(app) {
       <div class="meta">${m ? `<span class="badge match">%${m} eşleşme</span><span class="sep"></span>` : ""}<span>${t.year}</span><span class="sep"></span><span>${fmtDuration(t.duration)}</span><span class="badge">${esc(t.age)}</span><span>${t.genres.slice(0, 3).map(genreName).join(" · ")}</span></div>
       <p class="syn">${esc(t.synopsis)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#/izle/${t.id}">${icons.play} ${resume ? "Devam Et" : "İzle"}</a>
+        <a class="btn btn-primary" href="${watchHref(t)}">${icons.play} ${resume ? "Devam Et" : "İzle"}</a>
         <a class="btn btn-glass" href="#/yapim/${t.id}">${icons.info} Detaylar</a>
       </div>`;
     app.querySelectorAll(".hero-dots button").forEach((b, j) => b.classList.toggle("on", j === i));
@@ -74,6 +75,21 @@ export async function render(app) {
   const start = () => { clearInterval(timer); if (featured.length > 1) timer = setInterval(() => show(i + 1), 9000); };
   start();
   app.querySelector(".hero-dots")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { show(+b.dataset.i); start(); } });
+
+  // DramaBox tarzı "Devam Et" çubuğu: en son yarım kalan dikey dizi
+  const lastSeries = all.filter((x) => x.seriesFile && store.getSeriesPos(x.id)).sort((a, b) => store.getSeriesPos(b.id).at - store.getSeriesPos(a.id).at)[0];
+  if (lastSeries && sessionStorage.getItem("df_cont_closed") !== lastSeries.id) {
+    const sp = store.getSeriesPos(lastSeries.id);
+    const total = lastSeries.episodes || (await loadSeries(lastSeries)).episodes.length;
+    if (sp.ep <= total) {
+      const bar = document.createElement("div");
+      bar.className = "cont-bar";
+      bar.innerHTML = `<img src="${esc(lastSeries.poster)}" alt="" /><div class="ct"><b>${esc(lastSeries.title)}</b><span>Böl. ${sp.ep} / Böl. ${total}</span></div>
+        <a class="btn btn-glass small" href="#/dizi/${lastSeries.id}">Devam Et</a><button class="x" aria-label="Kapat">${icons.close}</button>`;
+      bar.querySelector(".x").onclick = () => { try { sessionStorage.setItem("df_cont_closed", lastSeries.id); } catch {} bar.remove(); };
+      app.appendChild(bar);
+    }
+  }
 
   return () => clearInterval(timer);
 }

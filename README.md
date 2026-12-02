@@ -4,6 +4,12 @@
 
 Canlı adres (GitHub Pages açıldığında): https://duygusalbilal-cyber.github.io/DREAMFLIX-AI/
 
+## Yeni: AI Dikey Dizi — *Gölgedeki Varis* (v0.2.0)
+- 6 bölümlük, yapay zekâ ile yazılmış orijinal mafya/intikam/aşk dizisi (`data/series/golgedeki-varis.json`)
+- TikTok tarzı dikey 9:16 oynatıcı: kaydırarak bölüm geçişi, otomatik sonraki bölüm, kaldığın yerden devam, bölüm listesi, beğen / listem / takip / yorum / paylaş
+- Sahneler: özgün AI çizimleri + kamera hareketleri + yağmur/sis/toz efektleri + **ücretsiz** Türkçe sentetik ses (cihazın kendi sesi) + altyazı
+- Gerçek AI video: `tools/colab/dreamflix_klip_uretici.ipynb` ile Google Colab'ın ücretsiz GPU'sunda Wan 2.1 modeliyle üretilir; `media/clips/<dizi>/e<bölüm>-s<sahne>.mp4` olarak eklenince oynatıcı çizim yerine klibi otomatik kullanır
+
 ## Durum: Aşama 1 (v0.1.0)
 
 | Özellik | Durum |
