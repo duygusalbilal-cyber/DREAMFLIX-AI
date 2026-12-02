@@ -9,6 +9,8 @@ import json, os, sys, time, urllib.parse, urllib.request
 SERIES = sys.argv[1] if len(sys.argv) > 1 else "golgedeki-varis"
 OUT = f"assets/ai/{SERIES}"
 WAIT = 17
+BUDGET = float(os.environ.get("BUDGET_MIN", "35")) * 60
+START = time.time()
 os.makedirs(OUT, exist_ok=True)
 s = json.load(open(f"data/series/{SERIES}.json", encoding="utf-8"))
 
@@ -31,10 +33,10 @@ def fetch(prompt, path, w, h, seed):
         return False
     q = urllib.parse.quote(prompt[:1500], safe="")
     url = f"https://image.pollinations.ai/prompt/{q}?width={w}&height={h}&seed={seed}&model=flux&nologo=true&enhance=false"
-    for attempt in range(5):
+    for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "dreamflix-ai-builder/1.0"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=100) as r:
                 data = r.read()
                 ctype = r.headers.get("content-type", "")
             if not ctype.startswith("image") or len(data) < 20000:
@@ -44,7 +46,7 @@ def fetch(prompt, path, w, h, seed):
             return True
         except Exception as e:
             print(f"  deneme {attempt + 1} başarısız: {e}")
-            time.sleep(WAIT * (attempt + 2))
+            time.sleep(WAIT * 2)
     print("✗ üretilemedi:", path)
     return False
 
@@ -58,8 +60,19 @@ for e in s["episodes"]:
         jobs.append((scene_prompt(sc), f"{OUT}/e{e['n']}-s{i}.jpg", 720, 1280, 1000 + e["n"] * 37 + i))
 
 made = 0
+fails = 0
 for prompt, path, w, h, seed in jobs:
-    if fetch(prompt, path, w, h, seed):
+    if time.time() - START > BUDGET:
+        print("Süre doldu; kalanlar bir sonraki çalıştırmada üretilecek.")
+        break
+    if fails >= 4:
+        print("Art arda 4 başarısızlık: servis şu an yanıt vermiyor, duruluyor.")
+        break
+    ok = fetch(prompt, path, w, h, seed)
+    if ok:
         made += 1
+        fails = 0
         time.sleep(WAIT)
+    elif not (os.path.exists(path) and os.path.getsize(path) > 20000):
+        fails += 1
 print(f"Bitti: {made} yeni görsel, toplam {len(jobs)} iş.")
