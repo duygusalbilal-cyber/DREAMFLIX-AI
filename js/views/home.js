@@ -1,6 +1,6 @@
 import { loadCatalog, byGenre, recommendations, getTitle, genreName, matchPercent } from "../catalog.js";
 import { store } from "../store.js";
-import { esc, row, icons, fmtDuration, card, watchHref } from "../ui.js";
+import { esc, row, icons, fmtDuration, card, watchHref, bgImage, imgTag } from "../ui.js";
 import { loadSeries } from "./vertical.js";
 
 export async function render(app) {
@@ -54,7 +54,7 @@ export async function render(app) {
     const t = featured[i];
     if (!t) return;
     const bg = app.querySelector("#heroBg");
-    bg.style.backgroundImage = `url("${t.backdrop}"), radial-gradient(900px 500px at 70% 30%, ${t.accent || "#8b5cf6"}55, transparent 70%)`;
+    bg.style.backgroundImage = bgImage(t, `radial-gradient(900px 500px at 70% 30%, ${t.accent || "#8b5cf6"}55, transparent 70%)`);
     bg.style.animation = "none"; bg.offsetHeight; bg.style.animation = "";
     const p = store.getProgress(t.id);
     const resume = p && !p.done && p.t > 5;
@@ -84,7 +84,7 @@ export async function render(app) {
     if (sp.ep <= total) {
       const bar = document.createElement("div");
       bar.className = "cont-bar";
-      bar.innerHTML = `<img src="${esc(lastSeries.poster)}" alt="" /><div class="ct"><b>${esc(lastSeries.title)}</b><span>Böl. ${sp.ep} / Böl. ${total}</span></div>
+      bar.innerHTML = `${imgTag(lastSeries, "poster")}<div class="ct"><b>${esc(lastSeries.title)}</b><span>Böl. ${sp.ep} / Böl. ${total}</span></div>
         <a class="btn btn-glass small" href="#/dizi/${lastSeries.id}">Devam Et</a><button class="x" aria-label="Kapat">${icons.close}</button>`;
       bar.querySelector(".x").onclick = () => { try { sessionStorage.setItem("df_cont_closed", lastSeries.id); } catch {} bar.remove(); };
       app.appendChild(bar);
@@ -98,7 +98,7 @@ function dayPick(t) {
   return `<section class="row"><div class="row-head"><h2>Günün Önerisi</h2></div>
     <div style="padding:0 var(--pad)"><div class="grid wide" style="grid-template-columns:minmax(0,1fr)">
       <a href="#/yapim/${t.id}" class="card" style="aspect-ratio:auto;min-height:220px;display:grid">
-        <img src="${esc(t.backdrop)}" alt="" loading="lazy" style="position:absolute;inset:0" />
+        <div style="position:absolute;inset:0">${imgTag(t)}</div>
         <div class="cap" style="max-width:560px"><span class="eyebrow" style="margin-bottom:10px"><i></i>Bugün için seçtik</span><b style="font-size:26px;margin-top:10px">${esc(t.title)}</b><span style="color:#ddd;font-size:14px;line-height:1.5;margin-top:6px">${esc(t.synopsis)}</span></div>
       </a></div></div></section>`;
 }

@@ -46,8 +46,11 @@ export function toast(msg) {
 
 export function imgTag(t, kind = "backdrop") {
   const src = t[kind] || t.backdrop || t.poster;
-  return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback'}))" />`;
+  const fb = t[kind + "Fallback"] || "";
+  return `<img src="${esc(src)}" data-fb="${esc(fb)}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.fb&&!this.src.endsWith(this.dataset.fb)){this.src=this.dataset.fb}else{this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback'}))}" />`;
 }
+// CSS arka planı: AI görseli yoksa yedek çizim görünür
+export const bgImage = (t, extra = "") => [`url("${t.backdrop}")`, t.backdropFallback ? `url("${t.backdropFallback}")` : "", extra].filter(Boolean).join(", ");
 
 export function card(t, { poster = false } = {}) {
   const p = store.getProgress(t.id);

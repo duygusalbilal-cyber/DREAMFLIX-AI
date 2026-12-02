@@ -1,6 +1,6 @@
 import { loadCatalog, getTitle, genreName, matchPercent } from "../catalog.js";
 import { store } from "../store.js";
-import { esc, icons, fmtDuration, fmtTime, row, toast, requireLogin, shareTitle, watchHref } from "../ui.js";
+import { esc, icons, fmtDuration, fmtTime, row, toast, requireLogin, shareTitle, watchHref, bgImage } from "../ui.js";
 import { loadSeries } from "./vertical.js";
 
 export async function render(app, { id }) {
@@ -24,7 +24,7 @@ export async function render(app, { id }) {
     const m = matchPercent(t);
     app.innerHTML = `
       <section class="detail-hero">
-        <div class="hero-bg" style="background-image:url('${esc(t.backdrop)}')"></div>
+        <div class="hero-bg" style='background-image:${esc(bgImage(t))}'></div>
         <div class="hero-content">
           <span class="eyebrow"><i></i>${t.type === "series" ? "Dizi" : "Film"}${t.ai ? " · AI Yapım" : ""}</span>
           <h1>${esc(t.title)}</h1>
@@ -43,7 +43,7 @@ export async function render(app, { id }) {
       <div class="detail-body">
         <div>
           <p>${esc(t.synopsis)}</p>
-          ${series ? `<h2 style="font-size:20px;margin:26px 0 12px">Bölümler</h2><div class="list">${series.episodes.map((e) => `<a class="list-item" style="grid-template-columns:70px 1fr" href="#/dizi/${t.id}?b=${e.n}"><img src="assets/art/${t.id}/${e.scenes[0].loc}.svg" alt="" style="width:70px;aspect-ratio:9/16" loading="lazy" /><div><b>${e.n}. ${esc(e.title)}${sp && e.n < sp.ep ? ' <span style="color:#4ade80">✓</span>' : ""}</b><span>${esc(e.summary)}</span></div></a>`).join("")}</div>
+          ${series ? `<h2 style="font-size:20px;margin:26px 0 12px">Bölümler</h2><div class="list">${series.episodes.map((e) => `<a class="list-item" style="grid-template-columns:70px 1fr" href="#/dizi/${t.id}?b=${e.n}"><img src="assets/ai/${t.id}/e${e.n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${t.id}/${e.scenes[0].loc}.svg'" alt="" style="width:70px;aspect-ratio:9/16;object-fit:cover" loading="lazy" /><div><b>${e.n}. ${esc(e.title)}${sp && e.n < sp.ep ? ' <span style="color:#4ade80">✓</span>' : ""}</b><span>${esc(e.summary)}</span></div></a>`).join("")}</div>
           <h2 style="font-size:20px;margin:26px 0 12px">AI Oyuncular</h2><div class="facts">${Object.entries(series.characters).filter(([k]) => k !== "anlatici").map(([, c]) => `<div><b style="color:${c.color}">${esc(c.name)}</b>${esc(c.role || "")}</div>`).join("")}</div>` : ""}
         </div>
         <div class="facts">

@@ -79,9 +79,16 @@ export class ScenePlayer {
   async showScene(i, animate = true) {
     const sc = this.ep.scenes[i];
     const art = `assets/art/${this.s.id}/${sc.loc}.svg`;
+    const ai = `assets/ai/${this.s.id}/e${this.ep.n}-s${i + 1}.jpg`;
     const layer = document.createElement("div");
     layer.className = `sp-layer cam-${sc.cam || "static"}`;
-    layer.innerHTML = `<img src="${art}" alt="" draggable="false" />`;
+    const img = new Image();
+    img.alt = ""; img.draggable = false;
+    img.onerror = () => { img.onerror = null; img.src = art; };
+    img.src = ai;
+    layer.appendChild(img);
+    // sonraki sahnenin görselini önceden yükle
+    if (this.ep.scenes[i + 1]) { const pre = new Image(); pre.src = `assets/ai/${this.s.id}/e${this.ep.n}-s${i + 2}.jpg`; }
     if (animate) layer.style.opacity = "0";
     this.media.appendChild(layer);
     requestAnimationFrame(() => { layer.style.opacity = "1"; });

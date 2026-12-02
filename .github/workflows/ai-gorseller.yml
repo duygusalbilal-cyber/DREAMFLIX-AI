@@ -1,0 +1,40 @@
+name: AI sahne görselleri
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/series/**"
+      - "tools/gen_images.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-gorseller
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Görselleri üret
+        run: |
+          for f in data/series/*.json; do
+            python tools/gen_images.py "$(basename "$f" .json)"
+          done
+      - name: Repoya kaydet
+        run: |
+          git config user.name "dreamflix-bot"
+          git config user.email "dreamflix-bot@users.noreply.github.com"
+          git add assets/ai
+          git diff --cached --quiet && echo "Yeni görsel yok" && exit 0
+          git commit -m "AI sahne görselleri üretildi"
+          git pull --rebase origin main
+          git push

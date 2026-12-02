@@ -90,14 +90,16 @@
       "popularity": 99,
       "added": "2026-12-02",
       "synopsis": "Karaköy'de sıradan bir tamirci olan Emir, yirmi yıl önce öldürülen babasının İstanbul'un en güçlü adamı olduğunu öğrenir. İntikam yemini, katilin kızına âşık olunca sınanır.",
-      "poster": "assets/art/golgedeki-varis-poster.svg",
-      "backdrop": "assets/art/golgedeki-varis-backdrop.svg",
+      "poster": "assets/ai/golgedeki-varis/poster.jpg",
+      "backdrop": "assets/ai/golgedeki-varis/backdrop.jpg",
       "accent": "#ef3b5d",
       "credit": "DREAMFLIX AI Orijinal — AI senaryo, AI sahne çizimleri, sentetik Türkçe ses",
       "license": null,
       "seriesFile": "data/series/golgedeki-varis.json",
       "episodes": 6,
-      "sources": []
+      "sources": [],
+      "posterFallback": "assets/art/golgedeki-varis-poster.svg",
+      "backdropFallback": "assets/art/golgedeki-varis-backdrop.svg"
     },
     {
       "id": "tears-of-steel",

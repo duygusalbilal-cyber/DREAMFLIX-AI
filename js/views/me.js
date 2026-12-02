@@ -1,6 +1,6 @@
 import { loadCatalog, getTitle, recommendations } from "../catalog.js";
 import { store } from "../store.js";
-import { esc, card, fmtTime, toast } from "../ui.js";
+import { esc, card, fmtTime, toast, imgTag } from "../ui.js";
 
 export async function render(app) {
   await loadCatalog();
@@ -38,7 +38,7 @@ export async function render(app) {
       <section class="section"><h2>Yayınladığım yapımlar</h2>${projList(pub, "Yayınlanmış yapım yok.")}</section>
 
       <section class="section"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">İzleme geçmişi</h2>${hist.length ? `<button class="btn btn-ghost small" data-act="clear">Geçmişi temizle</button>` : ""}</div>
-        ${hist.length ? `<div class="list">${hist.map((h) => { const t = getTitle(h.id); if (!t) return ""; const p = store.getProgress(h.id); return `<a class="list-item" href="#/yapim/${t.id}"><img src="${esc(t.backdrop)}" alt="" loading="lazy" /><div><b>${esc(t.title)}</b><span>${new Date(h.at).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}${p ? ` · ${p.done ? "Tamamlandı" : fmtTime(p.t) + " / " + fmtTime(p.d)}` : ""}</span></div></a>`; }).join("")}</div>` : `<div class="empty">İzleme geçmişin boş.</div>`}
+        ${hist.length ? `<div class="list">${hist.map((h) => { const t = getTitle(h.id); if (!t) return ""; const p = store.getProgress(h.id); return `<a class="list-item" href="#/yapim/${t.id}">${imgTag(t)}<div><b>${esc(t.title)}</b><span>${new Date(h.at).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" })}${p ? ` · ${p.done ? "Tamamlandı" : fmtTime(p.t) + " / " + fmtTime(p.d)}` : ""}</span></div></a>`; }).join("")}</div>` : `<div class="empty">İzleme geçmişin boş.</div>`}
       </section></div>`;
   };
   draw();

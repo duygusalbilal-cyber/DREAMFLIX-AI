@@ -2,7 +2,7 @@
 import { loadCatalog, getTitle } from "../catalog.js";
 import { store } from "../store.js";
 import { ScenePlayer, unlockAudio, initVoices, ttsInfo } from "../scene-player.js";
-import { esc, icons, toast, requireLogin, shareTitle } from "../ui.js";
+import { esc, icons, toast, requireLogin, shareTitle, imgTag } from "../ui.js";
 
 const seriesCache = new Map();
 export async function loadSeries(t) {
@@ -35,7 +35,7 @@ export async function render(app, { id }, query) {
       ${eps.map((e, i) => `
         <section class="vslide" data-i="${i}">
           <div class="vstage">
-            <div class="vplayer"><img class="vposter" src="assets/art/${esc(s.id)}/${esc(e.scenes[0].loc)}.svg" alt="" /></div>
+            <div class="vplayer"><img class="vposter" src="assets/ai/${esc(s.id)}/e${e.n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${esc(s.id)}/${esc(e.scenes[0].loc)}.svg'" alt="" /></div>
             <div class="vui">
               <div class="v-top">
                 <button class="v-ic" data-a="back" aria-label="Geri">${icons.back}</button>
@@ -65,7 +65,7 @@ export async function render(app, { id }, query) {
     <div class="v-sheet" hidden></div>
     <div class="v-gate" ${audioUnlocked ? "hidden" : ""}>
       <div class="v-gate-in">
-        <img src="${esc(t.poster)}" alt="" />
+        ${imgTag(t, "poster")}
         <h2>${esc(s.title)}</h2>
         <p>${esc(s.logline)}</p>
         <button class="btn btn-grad" data-a="start">${icons.play} ${cur > 0 || startScene ? `${cur + 1}. bölümden devam et` : "1. bölümü başlat"}</button>
@@ -100,7 +100,7 @@ export async function render(app, { id }, query) {
     if (i === active && player) return;
     clearInterval(nextTimer); nextBox.hidden = true;
     player?.destroy();
-    slides.forEach((sl, j) => { if (j !== active || j === i) return; sl.querySelector(".vplayer").innerHTML = `<img class="vposter" src="assets/art/${s.id}/${eps[j].scenes[0].loc}.svg" alt="" />`; });
+    slides.forEach((sl, j) => { if (j !== active || j === i) return; sl.querySelector(".vplayer").innerHTML = `<img class="vposter" src="assets/ai/${s.id}/e${eps[j].n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${s.id}/${eps[j].scenes[0].loc}.svg'" alt="" />`; });
     active = i;
     const sl = slides[i];
     const bar = sl.querySelector(".v-prog i");
