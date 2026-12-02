@@ -28,6 +28,15 @@ export function sceneImage(series, epN, sceneIdx, idx) {
   return `assets/art/${series.id}/${loc}.svg`;
 }
 
+const voiceIndexCache = new Map();
+export async function loadVoiceIndex(seriesId) {
+  if (voiceIndexCache.has(seriesId)) return voiceIndexCache.get(seriesId);
+  let set = new Set();
+  try { const r = await fetch(`assets/voice-gemini/${seriesId}/index.json`, { cache: "no-cache" }); if (r.ok) set = new Set(await r.json()); } catch {}
+  voiceIndexCache.set(seriesId, set);
+  return set;
+}
+
 const clipCache = new Map();
 async function findClip(seriesId, ep, sc) {
   const url = `media/clips/${seriesId}/e${ep}-s${sc}.mp4`;
@@ -76,10 +85,11 @@ export const ttsInfo = () => ({ supported: tts.supported, voice: tts.voice?.name
 const estimate = (text) => Math.max(1.6, text.length / 14);
 
 export class ScenePlayer {
-  constructor(root, series, epIndex, { aiIdx = null, startScene = 0, muted = false, subs = true, onProgress, onEnded, onLine } = {}) {
+  constructor(root, series, epIndex, { aiIdx = null, voiceIdx = null, startScene = 0, muted = false, subs = true, onProgress, onEnded, onLine } = {}) {
     this.root = root; this.s = series; this.ep = series.episodes[epIndex]; this.epIndex = epIndex;
     this.opts = { onProgress, onEnded, onLine };
     this.aiIdx = aiIdx;
+    this.voiceIdx = voiceIdx;
     this.muted = muted; this.subs = subs;
     this.sc = Math.min(startScene, this.ep.scenes.length - 1); this.li = 0;
     this.playing = false; this.token = 0;
@@ -174,7 +184,8 @@ export class ScenePlayer {
       };
       // 1) önceden üretilmiş doğal AI sesi
       if (voiceAudio && voiceFails < 3) {
-        const url = `assets/voice/${this.s.id}/e${this.ep.n}-s${this.sc + 1}-l${this.li + 1}.mp3`;
+        const fname = `e${this.ep.n}-s${this.sc + 1}-l${this.li + 1}.mp3`;
+        const url = this.voiceIdx?.has(fname) ? `assets/voice-gemini/${this.s.id}/${fname}` : `assets/voice/${this.s.id}/${fname}`;
         const a = voiceAudio;
         a.onended = () => { voiceFails = 0; setTimeout(finish, 250); };
         a.onerror = () => { voiceFails++; a.onerror = null; ttsFallback(); };

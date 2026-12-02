@@ -1,7 +1,7 @@
 // Dikey kısa dizi oynatıcı (9:16, kaydırmalı bölüm akışı)
 import { loadCatalog, getTitle } from "../catalog.js";
 import { store } from "../store.js";
-import { ScenePlayer, unlockAudio, initVoices, ttsInfo, loadAiIndex, sceneImage } from "../scene-player.js";
+import { ScenePlayer, unlockAudio, initVoices, ttsInfo, loadAiIndex, loadVoiceIndex, sceneImage } from "../scene-player.js";
 import { esc, icons, toast, requireLogin, shareTitle, imgTag } from "../ui.js";
 
 const seriesCache = new Map();
@@ -23,6 +23,7 @@ export async function render(app, { id }, query) {
   if (!t || !t.seriesFile) { location.replace("#/"); return; }
   const s = await loadSeries(t);
   const aiIdx = await loadAiIndex(id);
+  const voiceIdx = await loadVoiceIndex(id);
   const eps = s.episodes;
   const pos = store.getSeriesPos(id);
   let cur = Math.min(eps.length - 1, Math.max(0, (+query.get("b") || pos?.ep || 1) - 1));
@@ -106,7 +107,7 @@ export async function render(app, { id }, query) {
     const sl = slides[i];
     const bar = sl.querySelector(".v-prog i");
     player = new ScenePlayer(sl.querySelector(".vplayer"), s, i, {
-      aiIdx, startScene: scene, muted: prefs.muted, subs: prefs.subs,
+      aiIdx, voiceIdx, startScene: scene, muted: prefs.muted, subs: prefs.subs,
       onProgress: (el, tot) => {
         bar.style.width = `${Math.min(100, (el / tot) * 100)}%`;
         const before = epTotals.slice(0, i).reduce((a, b) => a + b, 0);
