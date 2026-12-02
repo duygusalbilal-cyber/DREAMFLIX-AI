@@ -1,7 +1,7 @@
 // Dikey kısa dizi oynatıcı (9:16, kaydırmalı bölüm akışı)
 import { loadCatalog, getTitle } from "../catalog.js";
 import { store } from "../store.js";
-import { ScenePlayer, unlockAudio, initVoices, ttsInfo } from "../scene-player.js";
+import { ScenePlayer, unlockAudio, initVoices, ttsInfo, loadAiIndex, sceneImage } from "../scene-player.js";
 import { esc, icons, toast, requireLogin, shareTitle, imgTag } from "../ui.js";
 
 const seriesCache = new Map();
@@ -22,6 +22,7 @@ export async function render(app, { id }, query) {
   const t = getTitle(id);
   if (!t || !t.seriesFile) { location.replace("#/"); return; }
   const s = await loadSeries(t);
+  const aiIdx = await loadAiIndex(id);
   const eps = s.episodes;
   const pos = store.getSeriesPos(id);
   let cur = Math.min(eps.length - 1, Math.max(0, (+query.get("b") || pos?.ep || 1) - 1));
@@ -35,7 +36,7 @@ export async function render(app, { id }, query) {
       ${eps.map((e, i) => `
         <section class="vslide" data-i="${i}">
           <div class="vstage">
-            <div class="vplayer"><img class="vposter" src="assets/ai/${esc(s.id)}/e${e.n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${esc(s.id)}/${esc(e.scenes[0].loc)}.svg'" alt="" /></div>
+            <div class="vplayer"><img class="vposter" src="${esc(sceneImage(s, e.n, 0, aiIdx))}" alt="" /></div>
             <div class="vui">
               <div class="v-top">
                 <button class="v-ic" data-a="back" aria-label="Geri">${icons.back}</button>
@@ -100,12 +101,12 @@ export async function render(app, { id }, query) {
     if (i === active && player) return;
     clearInterval(nextTimer); nextBox.hidden = true;
     player?.destroy();
-    slides.forEach((sl, j) => { if (j !== active || j === i) return; sl.querySelector(".vplayer").innerHTML = `<img class="vposter" src="assets/ai/${s.id}/e${eps[j].n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${s.id}/${eps[j].scenes[0].loc}.svg'" alt="" />`; });
+    slides.forEach((sl, j) => { if (j !== active || j === i) return; sl.querySelector(".vplayer").innerHTML = `<img class="vposter" src="${sceneImage(s, eps[j].n, 0, aiIdx)}" alt="" />`; });
     active = i;
     const sl = slides[i];
     const bar = sl.querySelector(".v-prog i");
     player = new ScenePlayer(sl.querySelector(".vplayer"), s, i, {
-      startScene: scene, muted: prefs.muted, subs: prefs.subs,
+      aiIdx, startScene: scene, muted: prefs.muted, subs: prefs.subs,
       onProgress: (el, tot) => {
         bar.style.width = `${Math.min(100, (el / tot) * 100)}%`;
         const before = epTotals.slice(0, i).reduce((a, b) => a + b, 0);

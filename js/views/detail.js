@@ -2,6 +2,7 @@ import { loadCatalog, getTitle, genreName, matchPercent } from "../catalog.js";
 import { store } from "../store.js";
 import { esc, icons, fmtDuration, fmtTime, row, toast, requireLogin, shareTitle, watchHref, bgImage } from "../ui.js";
 import { loadSeries } from "./vertical.js";
+import { loadAiIndex, sceneImage } from "../scene-player.js";
 
 export async function render(app, { id }) {
   const cat = await loadCatalog();
@@ -15,6 +16,7 @@ export async function render(app, { id }) {
     .map((a) => a.x);
 
   const series = t.seriesFile ? await loadSeries(t).catch(() => null) : null;
+  const aiIdx = series ? await loadAiIndex(t.id) : null;
   const draw = () => {
     const sp = series ? store.getSeriesPos(t.id) : null;
     const p = store.getProgress(t.id);
@@ -43,7 +45,7 @@ export async function render(app, { id }) {
       <div class="detail-body">
         <div>
           <p>${esc(t.synopsis)}</p>
-          ${series ? `<h2 style="font-size:20px;margin:26px 0 12px">Bölümler</h2><div class="list">${series.episodes.map((e) => `<a class="list-item" style="grid-template-columns:70px 1fr" href="#/dizi/${t.id}?b=${e.n}"><img src="assets/ai/${t.id}/e${e.n}-s1.jpg" onerror="this.onerror=null;this.src='assets/art/${t.id}/${e.scenes[0].loc}.svg'" alt="" style="width:70px;aspect-ratio:9/16;object-fit:cover" loading="lazy" /><div><b>${e.n}. ${esc(e.title)}${sp && e.n < sp.ep ? ' <span style="color:#4ade80">✓</span>' : ""}</b><span>${esc(e.summary)}</span></div></a>`).join("")}</div>
+          ${series ? `<h2 style="font-size:20px;margin:26px 0 12px">Bölümler</h2><div class="list">${series.episodes.map((e) => `<a class="list-item" style="grid-template-columns:70px 1fr" href="#/dizi/${t.id}?b=${e.n}"><img src="${sceneImage(series, e.n, 0, aiIdx)}" alt="" style="width:70px;aspect-ratio:9/16;object-fit:cover" loading="lazy" /><div><b>${e.n}. ${esc(e.title)}${sp && e.n < sp.ep ? ' <span style="color:#4ade80">✓</span>' : ""}</b><span>${esc(e.summary)}</span></div></a>`).join("")}</div>
           <h2 style="font-size:20px;margin:26px 0 12px">AI Oyuncular</h2><div class="facts">${Object.entries(series.characters).filter(([k]) => k !== "anlatici").map(([, c]) => `<div><b style="color:${c.color}">${esc(c.name)}</b>${esc(c.role || "")}</div>`).join("")}</div>` : ""}
         </div>
         <div class="facts">

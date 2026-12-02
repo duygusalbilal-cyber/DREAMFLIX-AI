@@ -58,6 +58,7 @@ jobs:
       - name: Kaydet
         run: |
           git config user.name "dreamflix-bot"; git config user.email "dreamflix-bot@users.noreply.github.com"
+          python -c "import json,glob,os;[json.dump(sorted(os.path.basename(f) for f in glob.glob(d+'*.jpg')),open(d+'index.json','w')) for d in glob.glob('assets/ai/*/')]"
           git add assets/ai
           git diff --cached --quiet && echo "Yeni görsel yok" && exit 0
           git commit -m "AI sahne görselleri üretildi"

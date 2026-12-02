@@ -3,6 +3,31 @@
 // + Türkçe sentetik ses (tarayıcının kendi TTS'i, ücretsiz) + altyazı.
 // Bir sahne için media/clips/<dizi>/e<bölüm>-s<sahne>.mp4 varsa çizim yerine o klip oynar.
 
+const aiIndexCache = new Map();
+export async function loadAiIndex(seriesId) {
+  if (aiIndexCache.has(seriesId)) return aiIndexCache.get(seriesId);
+  let set = new Set();
+  try { const r = await fetch(`assets/ai/${seriesId}/index.json`, { cache: "no-cache" }); if (r.ok) set = new Set(await r.json()); } catch {}
+  aiIndexCache.set(seriesId, set);
+  return set;
+}
+// Sahne görseli: kendi AI görseli > aynı mekânın başka AI görseli > bölümün bir AI görseli > çizim
+export function sceneImage(series, epN, sceneIdx, idx) {
+  const base = `assets/ai/${series.id}/`;
+  const ep = series.episodes.find((e) => e.n === epN);
+  const loc = ep.scenes[sceneIdx].loc;
+  if (idx && idx.size) {
+    const own = `e${epN}-s${sceneIdx + 1}.jpg`;
+    if (idx.has(own)) return base + own;
+    for (const e of series.episodes) for (let j = 0; j < e.scenes.length; j++) {
+      const f = `e${e.n}-s${j + 1}.jpg`;
+      if (e.scenes[j].loc === loc && idx.has(f)) return base + f;
+    }
+    for (let j = 0; j < ep.scenes.length; j++) if (idx.has(`e${epN}-s${j + 1}.jpg`)) return base + `e${epN}-s${j + 1}.jpg`;
+  }
+  return `assets/art/${series.id}/${loc}.svg`;
+}
+
 const clipCache = new Map();
 async function findClip(seriesId, ep, sc) {
   const url = `media/clips/${seriesId}/e${ep}-s${sc}.mp4`;
@@ -51,9 +76,10 @@ export const ttsInfo = () => ({ supported: tts.supported, voice: tts.voice?.name
 const estimate = (text) => Math.max(1.6, text.length / 14);
 
 export class ScenePlayer {
-  constructor(root, series, epIndex, { startScene = 0, muted = false, subs = true, onProgress, onEnded, onLine } = {}) {
+  constructor(root, series, epIndex, { aiIdx = null, startScene = 0, muted = false, subs = true, onProgress, onEnded, onLine } = {}) {
     this.root = root; this.s = series; this.ep = series.episodes[epIndex]; this.epIndex = epIndex;
     this.opts = { onProgress, onEnded, onLine };
+    this.aiIdx = aiIdx;
     this.muted = muted; this.subs = subs;
     this.sc = Math.min(startScene, this.ep.scenes.length - 1); this.li = 0;
     this.playing = false; this.token = 0;
@@ -86,7 +112,7 @@ export class ScenePlayer {
   async showScene(i, animate = true) {
     const sc = this.ep.scenes[i];
     const art = `assets/art/${this.s.id}/${sc.loc}.svg`;
-    const ai = `assets/ai/${this.s.id}/e${this.ep.n}-s${i + 1}.jpg`;
+    const ai = sceneImage(this.s, this.ep.n, i, this.aiIdx);
     const layer = document.createElement("div");
     layer.className = `sp-layer cam-${sc.cam || "static"}`;
     const img = new Image();
@@ -95,7 +121,7 @@ export class ScenePlayer {
     img.src = ai;
     layer.appendChild(img);
     // sonraki sahnenin görselini önceden yükle
-    if (this.ep.scenes[i + 1]) { const pre = new Image(); pre.src = `assets/ai/${this.s.id}/e${this.ep.n}-s${i + 2}.jpg`; }
+    if (this.ep.scenes[i + 1]) { const pre = new Image(); pre.src = sceneImage(this.s, this.ep.n, i + 1, this.aiIdx); }
     if (animate) layer.style.opacity = "0";
     this.media.appendChild(layer);
     requestAnimationFrame(() => { layer.style.opacity = "1"; });
