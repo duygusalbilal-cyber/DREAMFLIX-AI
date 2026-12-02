@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="g1" cx=".75" cy=".25" r=".8"><stop offset="0" stop-color="#22c55e" stop-opacity=".85"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".1" cy=".9" r=".7"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".7"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0"/></filter>
+</defs>
+<rect width="600" height="900" fill="#0a1a12"/>
+<rect width="600" height="900" fill="url(#g1)"/>
+<rect width="600" height="900" fill="url(#g2)"/>
+<circle cx="468" cy="252.00000000000003" r="126.00000000000001" fill="#8b5cf6" opacity=".55"/><ellipse cx="90" cy="918" rx="240" ry="288" fill="#06140c" opacity="0.60"/><ellipse cx="318" cy="882" rx="240" ry="342" fill="#06140c" opacity="0.75"/><ellipse cx="546" cy="846" rx="240" ry="396" fill="#06140c" opacity="0.90"/><rect x="44" y="558" width="8" height="180" fill="#03090a"/><circle cx="48" cy="558" r="55.52449788410426" fill="#04120a"/><rect x="164.00000000000003" y="558" width="8" height="180" fill="#03090a"/><circle cx="168.00000000000003" cy="558" r="80.235938140301" fill="#04120a"/><rect x="284" y="558" width="8" height="180" fill="#03090a"/><circle cx="288" cy="558" r="73.41232403899185" fill="#04120a"/><rect x="404.00000000000006" y="558" width="8" height="180" fill="#03090a"/><circle cx="408.00000000000006" cy="558" r="84.93012333611499" fill="#04120a"/><rect x="524" y="558" width="8" height="180" fill="#03090a"/><circle cx="528" cy="558" r="56.582910084437074" fill="#04120a"/>
+<rect width="600" height="900" fill="url(#v)"/>
+<rect width="600" height="900" filter="url(#n)"/>
+</svg>

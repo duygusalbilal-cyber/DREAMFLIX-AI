@@ -46,7 +46,7 @@ export function toast(msg) {
 
 export function imgTag(t, kind = "backdrop") {
   const src = t[kind] || t.backdrop || t.poster;
-  return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',textContent:${esc(JSON.stringify(t.title))}}))" />`;
+  return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback'}))" />`;
 }
 
 export function card(t, { poster = false } = {}) {

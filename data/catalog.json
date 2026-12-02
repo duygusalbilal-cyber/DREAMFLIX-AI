@@ -1,22 +1,67 @@
 {
   "version": 1,
-  "note": "Aşama 1 test kataloğu: yalnızca açık lisanslı (Creative Commons) ve herkese açık yayınlanan gerçek videolar. Lisanslı katalog için bkz. docs/ENTEGRASYONLAR.md",
+  "note": "Aşama 1 test kataloğu: Blender Foundation'ın Creative Commons lisanslı açık filmleri (Internet Archive / Unified Streaming / Mux üzerinden). Kapaklar DREAMFLIX'in kendi özgün çizimleridir.",
   "genres": [
-    { "id": "romantik", "name": "Romantik Hikâyeler" },
-    { "id": "dram", "name": "Dram" },
-    { "id": "aksiyon", "name": "Aksiyon" },
-    { "id": "mafya", "name": "Mafya" },
-    { "id": "gerilim", "name": "Gerilim" },
-    { "id": "korku", "name": "Korku" },
-    { "id": "fantastik", "name": "Fantastik" },
-    { "id": "bilimkurgu", "name": "Bilim Kurgu" },
-    { "id": "komedi", "name": "Komedi" },
-    { "id": "tarihi", "name": "Tarihî Yapımlar" },
-    { "id": "macera", "name": "Macera" },
-    { "id": "polisiye", "name": "Polisiye" },
-    { "id": "intikam", "name": "İntikam Hikâyeleri" },
-    { "id": "genclik", "name": "Gençlik Dizileri" },
-    { "id": "animasyon", "name": "Animasyon" }
+    {
+      "id": "romantik",
+      "name": "Romantik Hikâyeler"
+    },
+    {
+      "id": "dram",
+      "name": "Dram"
+    },
+    {
+      "id": "aksiyon",
+      "name": "Aksiyon"
+    },
+    {
+      "id": "mafya",
+      "name": "Mafya"
+    },
+    {
+      "id": "gerilim",
+      "name": "Gerilim"
+    },
+    {
+      "id": "korku",
+      "name": "Korku"
+    },
+    {
+      "id": "fantastik",
+      "name": "Fantastik"
+    },
+    {
+      "id": "bilimkurgu",
+      "name": "Bilim Kurgu"
+    },
+    {
+      "id": "komedi",
+      "name": "Komedi"
+    },
+    {
+      "id": "tarihi",
+      "name": "Tarihî Yapımlar"
+    },
+    {
+      "id": "macera",
+      "name": "Macera"
+    },
+    {
+      "id": "polisiye",
+      "name": "Polisiye"
+    },
+    {
+      "id": "intikam",
+      "name": "İntikam Hikâyeleri"
+    },
+    {
+      "id": "genclik",
+      "name": "Gençlik Dizileri"
+    },
+    {
+      "id": "animasyon",
+      "name": "Animasyon"
+    }
   ],
   "titles": [
     {
@@ -27,7 +72,11 @@
       "year": 2012,
       "duration": 734,
       "age": "13+",
-      "genres": ["bilimkurgu", "aksiyon", "dram"],
+      "genres": [
+        "bilimkurgu",
+        "aksiyon",
+        "dram"
+      ],
       "origin": "uluslararasi",
       "format": "horizontal",
       "ai": false,
@@ -35,14 +84,19 @@
       "popularity": 96,
       "added": "2026-12-02",
       "synopsis": "Gelecekte Amsterdam'da bir grup bilim insanı ve savaşçı, dünyayı ele geçiren robotlara karşı son bir plan kurar. Planın anahtarı, geçmişte yarım kalan bir aşk hikâyesidir.",
-      "poster": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg",
-      "backdrop": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg",
+      "poster": "assets/art/tears-of-steel-poster.svg",
+      "backdrop": "assets/art/tears-of-steel-backdrop.svg",
       "accent": "#2f7bff",
       "credit": "Blender Foundation — mango.blender.org",
-      "license": { "name": "CC BY 3.0", "url": "https://creativecommons.org/licenses/by/3.0/" },
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
       "sources": [
-        { "type": "hls", "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
-        { "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
+        {
+          "type": "hls",
+          "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8"
+        }
       ]
     },
     {
@@ -53,7 +107,11 @@
       "year": 2010,
       "duration": 888,
       "age": "13+",
-      "genres": ["fantastik", "macera", "dram"],
+      "genres": [
+        "fantastik",
+        "macera",
+        "dram"
+      ],
       "origin": "uluslararasi",
       "format": "horizontal",
       "ai": false,
@@ -61,13 +119,24 @@
       "popularity": 92,
       "added": "2026-12-02",
       "synopsis": "Yalnız bir savaşçı kız, kurtardığı yavru ejderhayı kaybedince onu bulmak için tehlikeli dağları ve yabancı şehirleri aşar. Yolculuğun sonunda ödeyeceği bedeli bilmeden.",
-      "poster": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
-      "backdrop": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
+      "poster": "assets/art/sintel-poster.svg",
+      "backdrop": "assets/art/sintel-backdrop.svg",
       "accent": "#ef3b5d",
       "credit": "Blender Foundation — durian.blender.org",
-      "license": { "name": "CC BY 3.0", "url": "https://creativecommons.org/licenses/by/3.0/" },
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
       "sources": [
-        { "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" }
+        {
+          "type": "mp4",
+          "url": "https://archive.org/download/Sintel/sintel-2048-stereo.mp4",
+          "label": "2048×872"
+        },
+        {
+          "type": "mp4",
+          "url": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"
+        }
       ]
     },
     {
@@ -78,7 +147,11 @@
       "year": 2008,
       "duration": 596,
       "age": "Genel",
-      "genres": ["komedi", "animasyon", "intikam"],
+      "genres": [
+        "komedi",
+        "animasyon",
+        "intikam"
+      ],
       "origin": "uluslararasi",
       "format": "horizontal",
       "ai": false,
@@ -86,14 +159,23 @@
       "popularity": 88,
       "added": "2026-12-02",
       "synopsis": "Ormanın iri ama iyi kalpli tavşanı, sevdiği küçük canlılara zorbalık eden üç kemirgene karşı sabrını yitirir ve unutulmaz bir intikam planı hazırlar.",
-      "poster": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
-      "backdrop": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
+      "poster": "assets/art/big-buck-bunny-poster.svg",
+      "backdrop": "assets/art/big-buck-bunny-backdrop.svg",
       "accent": "#8b5cf6",
       "credit": "Blender Foundation — peach.blender.org",
-      "license": { "name": "CC BY 3.0", "url": "https://creativecommons.org/licenses/by/3.0/" },
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
       "sources": [
-        { "type": "hls", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-        { "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" }
+        {
+          "type": "hls",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+        },
+        {
+          "type": "mp4",
+          "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+        }
       ]
     },
     {
@@ -104,7 +186,11 @@
       "year": 2006,
       "duration": 653,
       "age": "13+",
-      "genres": ["bilimkurgu", "fantastik", "gerilim"],
+      "genres": [
+        "bilimkurgu",
+        "fantastik",
+        "gerilim"
+      ],
       "origin": "uluslararasi",
       "format": "horizontal",
       "ai": false,
@@ -112,13 +198,23 @@
       "popularity": 74,
       "added": "2026-12-02",
       "synopsis": "Yaşlı Proog ve genç Emo, sonsuz bir makinenin içinde kaybolur. Biri bu dünyayı tanıdığını sanır, diğeri ise gördüğü her şeyin bir yanılsama olduğundan şüphelenir.",
-      "poster": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg",
-      "backdrop": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg",
+      "poster": "assets/art/elephants-dream-poster.svg",
+      "backdrop": "assets/art/elephants-dream-backdrop.svg",
       "accent": "#f59e0b",
       "credit": "Blender Foundation — orange.blender.org",
-      "license": { "name": "CC BY 2.5", "url": "https://creativecommons.org/licenses/by/2.5/" },
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
       "sources": [
-        { "type": "mp4", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" }
+        {
+          "type": "mp4",
+          "url": "https://archive.org/download/ElephantsDream/ed_hd.mp4"
+        },
+        {
+          "type": "mp4",
+          "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4"
+        }
       ]
     }
   ]

@@ -24,7 +24,7 @@ export class Player {
     const { title, subtitle } = this.opts;
     this.root.innerHTML = `
       <div class="player loading" tabindex="0">
-        <video playsinline webkit-playsinline preload="auto" crossorigin="anonymous"></video>
+        <video playsinline webkit-playsinline preload="auto"></video>
         <div class="p-spinner"></div>
         <div class="layer">
           <div class="p-top">

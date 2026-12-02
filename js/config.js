@@ -22,5 +22,5 @@ export const isFirebaseConfigured = () =>
 export const APP = {
   name: "DREAMFLIX AI",
   slogan: "Hayal Et. Oluştur. İzle.",
-  version: "0.1.0 — Aşama 1"
+  version: "0.1.1 — Aşama 1"
 };
