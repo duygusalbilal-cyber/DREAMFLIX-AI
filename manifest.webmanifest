@@ -1,0 +1,15 @@
+{
+  "name": "DREAMFLIX AI",
+  "short_name": "DREAMFLIX",
+  "description": "Hayal Et. Oluştur. İzle.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08080b",
+  "theme_color": "#08080b",
+  "lang": "tr",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
