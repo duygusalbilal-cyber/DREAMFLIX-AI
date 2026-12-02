@@ -72,8 +72,8 @@ for e in s["episodes"]:
                 stop = True
                 break
             voice, persona = VOICES.get(line["who"], VOICES["anlatici"])
-            prompt = (f"Speak this Turkish line in natural, fluent Turkish as {persona}; the mood is "
-                      f"{MOOD.get(sc.get('mood'), 'dramatic')}. Say only the line: {line['text']}")
+            # Yalnızca Türkçe replik gönderilir (yönergeler sesli okunmasın diye); karakteri ses seçimi belirler
+            prompt = line["text"]
             while model_i < len(MODELS):
                 if time.time() - START > BUDGET:
                     stop = True
@@ -81,6 +81,14 @@ for e in s["episodes"]:
                 try:
                     pcm, mime = tts(MODELS[model_i], voice, prompt)
                     save_mp3(pcm, mime, path)
+                    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                               capture_output=True, text=True).stdout or 0)
+                    limit = len(line["text"]) / 7 + 4
+                    if dur > limit:  # metinden fazlası okunmuş olabilir → kullanma
+                        print(f"  ✗ süre şüpheli ({dur:.1f}s > {limit:.1f}s), silindi: {path}")
+                        os.remove(path)
+                        time.sleep(PAUSE)
+                        break
                     made += 1
                     fails429 = 0
                     print(f"✓ {path} [{MODELS[model_i]}/{voice}]")
