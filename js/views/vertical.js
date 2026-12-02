@@ -53,7 +53,7 @@ export async function render(app, { id }, query) {
                 <button data-a="eps" aria-label="Bölümler"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Bölümler</span></button>
               </div>
               <div class="v-bottom">
-                <div class="v-badges"><span class="badge ai-b">AI Dizi</span><span class="badge">Sentetik Türkçe ses</span></div>
+                <div class="v-badges"><span class="badge ai-b">AI Dizi</span><span class="badge">AI seslendirme</span></div>
                 <h3>${e.n}. Bölüm · ${esc(e.title)}</h3>
                 <p>${esc(e.summary)}</p>
                 <div class="v-prog"><i></i></div>

@@ -39,6 +39,13 @@ const tts = {
   unlock() { if (!this.supported) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch {} },
   cancel() { if (this.supported) speechSynthesis.cancel(); }
 };
+/* ---------- Önceden üretilmiş AI seslendirme (mp3) ---------- */
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const voiceAudio = typeof Audio !== "undefined" ? new Audio() : null;
+if (voiceAudio) { voiceAudio.preload = "auto"; voiceAudio.setAttribute("playsinline", ""); }
+let voiceFails = 0;
+const unlockVoiceAudio = () => { if (!voiceAudio) return; try { voiceAudio.src = SILENT; voiceAudio.play().catch(() => {}); } catch {} };
+
 export const ttsInfo = () => ({ supported: tts.supported, voice: tts.voice?.name || null });
 
 const estimate = (text) => Math.max(1.6, text.length / 14);
@@ -124,18 +131,34 @@ export class ScenePlayer {
       const dur = estimate(line.text) * 1000;
       let done = false;
       const finish = () => { if (done) return; done = true; clearTimeout(safety); resolve(); };
-      // güvenlik: iOS bazen onend tetiklemez
-      const safety = setTimeout(finish, this.muted || !tts.supported ? dur : dur * 1.8 + 2500);
-      if (this.muted || !tts.supported) return;
-      const c = this.s.characters[line.who] || {};
-      const u = new SpeechSynthesisUtterance(line.text);
-      u.lang = "tr-TR";
-      if (tts.voice) u.voice = tts.voice;
-      u.pitch = c.voice?.pitch ?? 1;
-      u.rate = c.voice?.rate ?? 1;
-      u.onend = () => setTimeout(finish, 220);
-      u.onerror = () => setTimeout(finish, dur);
-      if (token === this.token) speechSynthesis.speak(u);
+      let safety = setTimeout(finish, this.muted ? dur : dur * 2 + 4000);
+      if (this.muted) return;
+      const ttsFallback = () => {
+        if (done || token !== this.token) return finish();
+        if (!tts.supported) { clearTimeout(safety); safety = setTimeout(finish, dur); return; }
+        const c = this.s.characters[line.who] || {};
+        const u = new SpeechSynthesisUtterance(line.text);
+        u.lang = "tr-TR";
+        if (tts.voice) u.voice = tts.voice;
+        u.pitch = c.voice?.pitch ?? 1;
+        u.rate = c.voice?.rate ?? 1;
+        u.onend = () => setTimeout(finish, 220);
+        u.onerror = () => setTimeout(finish, dur);
+        speechSynthesis.speak(u);
+      };
+      // 1) önceden üretilmiş doğal AI sesi
+      if (voiceAudio && voiceFails < 3) {
+        const url = `assets/voice/${this.s.id}/e${this.ep.n}-s${this.sc + 1}-l${this.li + 1}.mp3`;
+        const a = voiceAudio;
+        a.onended = () => { voiceFails = 0; setTimeout(finish, 250); };
+        a.onerror = () => { voiceFails++; a.onerror = null; ttsFallback(); };
+        a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(safety); safety = setTimeout(finish, a.duration * 1000 + 3000); } };
+        a.src = url;
+        const p = a.play();
+        if (p && p.catch) p.catch((err) => { if (err?.name === "NotAllowedError") { ttsFallback(); } });
+        return;
+      }
+      ttsFallback();
     });
   }
 
@@ -169,12 +192,12 @@ export class ScenePlayer {
     this.loop();
   }
   pause() {
-    this.playing = false; this.token++; tts.cancel();
+    this.playing = false; this.token++; tts.cancel(); if (voiceAudio) { voiceAudio.onended = voiceAudio.onerror = null; voiceAudio.pause(); }
     this.root.querySelectorAll(".sp-layer").forEach((l) => (l.style.animationPlayState = "paused"));
     this.root.querySelectorAll("video").forEach((v) => v.pause());
   }
   toggle() { this.playing ? this.pause() : this.play(); return this.playing; }
-  setMuted(m) { this.muted = m; if (m) tts.cancel(); if (this.playing) { this.pause(); this.play(); } }
+  setMuted(m) { this.muted = m; if (m) { tts.cancel(); voiceAudio?.pause(); } if (this.playing) { this.pause(); this.play(); } }
   setSubs(on) { this.subs = on; if (!on) this.subEl.classList.remove("on"); }
   seekScene(i) {
     const was = this.playing; this.pause();
@@ -186,5 +209,5 @@ export class ScenePlayer {
   destroy() { this.pause(); this.root.innerHTML = ""; }
 }
 
-export const unlockAudio = () => tts.unlock();
+export const unlockAudio = () => { unlockVoiceAudio(); tts.unlock(); };
 export const initVoices = () => tts.init();

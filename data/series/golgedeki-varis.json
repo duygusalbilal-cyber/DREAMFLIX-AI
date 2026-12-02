@@ -5,17 +5,99 @@
   "production": "DREAMFLIX AI Orijinal · AI senaryo · sentetik Türkçe ses · AI sahne çizimleri",
   "style": "cinematic vertical 9:16, moody Istanbul night, teal and crimson color grade, shallow depth of field, film grain",
   "characters": {
-    "anlatici": { "name": "Anlatıcı", "color": "#a1a1b0", "voice": { "pitch": 0.85, "rate": 0.95 } },
-    "emir": { "name": "Emir", "age": 28, "role": "Ana karakter · Karahan'ın kayıp oğlu", "color": "#2f7bff", "voice": { "pitch": 0.8, "rate": 1.0 },
-      "look": "28-year-old Turkish man, short dark wavy hair, light stubble, dark brown eyes, thin scar through left eyebrow, worn black leather jacket over grey t-shirt" },
-    "defne": { "name": "Defne", "age": 26, "role": "Avukat · Haldun Demirhan'ın kızı", "color": "#ef3b5d", "voice": { "pitch": 1.15, "rate": 1.0 },
-      "look": "26-year-old Turkish woman, long straight chestnut hair, green eyes, cream trench coat, small gold necklace" },
-    "haldun": { "name": "Haldun Demirhan", "age": 58, "role": "Boğaz'ın yeni efendisi", "color": "#f59e0b", "voice": { "pitch": 0.6, "rate": 0.9 },
-      "look": "58-year-old Turkish man, silver slicked-back hair, trimmed grey beard, navy three-piece suit, gold signet ring" },
-    "nuri": { "name": "Nuri Usta", "age": 66, "role": "Emir'i büyüten adam · Selim'in eski koruması", "color": "#4ade80", "voice": { "pitch": 0.7, "rate": 0.85 },
-      "look": "66-year-old Turkish man, thick white mustache, flat wool cap, brown knitted vest, oil-stained hands" },
-    "kartal": { "name": "Kartal", "age": 38, "role": "Haldun'un sağ kolu", "color": "#c084fc", "voice": { "pitch": 0.65, "rate": 1.05 },
-      "look": "38-year-old Turkish man, shaved head, black turtleneck, eagle tattoo on the side of his neck, cold grey eyes" }
+    "anlatici": {
+      "name": "Anlatıcı",
+      "color": "#a1a1b0",
+      "voice": {
+        "pitch": 0.85,
+        "rate": 0.95
+      },
+      "tts": {
+        "voice": "tr-TR-AhmetNeural",
+        "rate": "-6%",
+        "pitch": "-6Hz"
+      }
+    },
+    "emir": {
+      "name": "Emir",
+      "age": 28,
+      "role": "Ana karakter · Karahan'ın kayıp oğlu",
+      "color": "#2f7bff",
+      "voice": {
+        "pitch": 0.8,
+        "rate": 1.0
+      },
+      "look": "28-year-old Turkish man, short dark wavy hair, light stubble, dark brown eyes, thin scar through left eyebrow, worn black leather jacket over grey t-shirt",
+      "tts": {
+        "voice": "tr-TR-AhmetNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      }
+    },
+    "defne": {
+      "name": "Defne",
+      "age": 26,
+      "role": "Avukat · Haldun Demirhan'ın kızı",
+      "color": "#ef3b5d",
+      "voice": {
+        "pitch": 1.15,
+        "rate": 1.0
+      },
+      "look": "26-year-old Turkish woman, long straight chestnut hair, green eyes, cream trench coat, small gold necklace",
+      "tts": {
+        "voice": "tr-TR-EmelNeural",
+        "rate": "+2%",
+        "pitch": "+0Hz"
+      }
+    },
+    "haldun": {
+      "name": "Haldun Demirhan",
+      "age": 58,
+      "role": "Boğaz'ın yeni efendisi",
+      "color": "#f59e0b",
+      "voice": {
+        "pitch": 0.6,
+        "rate": 0.9
+      },
+      "look": "58-year-old Turkish man, silver slicked-back hair, trimmed grey beard, navy three-piece suit, gold signet ring",
+      "tts": {
+        "voice": "tr-TR-AhmetNeural",
+        "rate": "-10%",
+        "pitch": "-14Hz"
+      }
+    },
+    "nuri": {
+      "name": "Nuri Usta",
+      "age": 66,
+      "role": "Emir'i büyüten adam · Selim'in eski koruması",
+      "color": "#4ade80",
+      "voice": {
+        "pitch": 0.7,
+        "rate": 0.85
+      },
+      "look": "66-year-old Turkish man, thick white mustache, flat wool cap, brown knitted vest, oil-stained hands",
+      "tts": {
+        "voice": "tr-TR-AhmetNeural",
+        "rate": "-14%",
+        "pitch": "-10Hz"
+      }
+    },
+    "kartal": {
+      "name": "Kartal",
+      "age": 38,
+      "role": "Haldun'un sağ kolu",
+      "color": "#c084fc",
+      "voice": {
+        "pitch": 0.65,
+        "rate": 1.05
+      },
+      "look": "38-year-old Turkish man, shaved head, black turtleneck, eagle tattoo on the side of his neck, cold grey eyes",
+      "tts": {
+        "voice": "tr-TR-AhmetNeural",
+        "rate": "+2%",
+        "pitch": "-20Hz"
+      }
+    }
   },
   "locations": {
     "garaj": "small auto repair garage in Karakoy at night, hanging work lamp, old car with open hood, rain outside the roller door",
@@ -31,274 +113,838 @@
   },
   "episodes": [
     {
-      "n": 1, "title": "Yağmurlu Gece",
+      "n": 1,
+      "title": "Yağmurlu Gece",
       "summary": "Kartal'ın adamları Nuri Usta'nın garajına haraç için gelir. Emir'in karşı koyması, yirmi yıllık bir sırrı açığa çıkarır.",
       "scenes": [
-        { "loc": "garaj", "fx": ["rain"], "cam": "push", "mood": "gerilim",
+        {
+          "loc": "garaj",
+          "fx": [
+            "rain"
+          ],
+          "cam": "push",
+          "mood": "gerilim",
           "shot": "Emir works under the hood of an old car, the lamp swinging slightly, rain hammering the roller door",
           "lines": [
-            { "who": "anlatici", "text": "İstanbul. Karaköy. Yağmurun hiç dinmediği bir gece." },
-            { "who": "nuri", "text": "Emir, bırak artık şu motoru. Sabaha kadar uğraşacak mısın?" },
-            { "who": "emir", "text": "Az kaldı usta. Bu araba yarın sabah yola çıkmazsa, adamın ekmeği yanar." },
-            { "who": "nuri", "text": "Senin bu inadın... Tıpkı... Neyse. Boş ver." }
-          ] },
-        { "loc": "garaj", "fx": ["rain", "flash"], "cam": "shake", "mood": "aksiyon",
+            {
+              "who": "anlatici",
+              "text": "İstanbul. Karaköy. Yağmurun hiç dinmediği bir gece."
+            },
+            {
+              "who": "nuri",
+              "text": "Emir, bırak artık şu motoru. Sabaha kadar uğraşacak mısın?"
+            },
+            {
+              "who": "emir",
+              "text": "Az kaldı usta. Bu araba yarın sabah yola çıkmazsa, adamın ekmeği yanar."
+            },
+            {
+              "who": "nuri",
+              "text": "Senin bu inadın... Tıpkı... Neyse. Boş ver."
+            }
+          ]
+        },
+        {
+          "loc": "garaj",
+          "fx": [
+            "rain",
+            "flash"
+          ],
+          "cam": "shake",
+          "mood": "aksiyon",
           "shot": "The roller door bursts open, Kartal steps in with two men, headlights blinding behind them",
           "lines": [
-            { "who": "anlatici", "text": "Kapı sertçe açıldı. Farların arasında bir gölge belirdi." },
-            { "who": "kartal", "text": "Nuri Usta. Üç aydır ödemiyorsun. Haldun Bey sabırlı bir adamdır ama sınırı var." },
-            { "who": "nuri", "text": "Kartal, oğlum, iş yok. Elimde olsa vermez miyim?" },
-            { "who": "kartal", "text": "O zaman bu dükkân da senin olmaz." }
-          ] },
-        { "loc": "garaj", "fx": ["rain"], "cam": "pan-left", "mood": "aksiyon",
+            {
+              "who": "anlatici",
+              "text": "Kapı sertçe açıldı. Farların arasında bir gölge belirdi."
+            },
+            {
+              "who": "kartal",
+              "text": "Nuri Usta. Üç aydır ödemiyorsun. Haldun Bey sabırlı bir adamdır ama sınırı var."
+            },
+            {
+              "who": "nuri",
+              "text": "Kartal, oğlum, iş yok. Elimde olsa vermez miyim?"
+            },
+            {
+              "who": "kartal",
+              "text": "O zaman bu dükkân da senin olmaz."
+            }
+          ]
+        },
+        {
+          "loc": "garaj",
+          "fx": [
+            "rain"
+          ],
+          "cam": "pan-left",
+          "mood": "aksiyon",
           "shot": "Emir steps between Nuri and Kartal, holding a heavy wrench, calm but dangerous",
           "lines": [
-            { "who": "emir", "text": "Ustaya bir daha bu tonla konuşursan, buradan yürüyerek çıkamazsın." },
-            { "who": "kartal", "text": "Vay. Çırak da konuşuyormuş. Adın ne senin?" },
-            { "who": "emir", "text": "Emir. Unutma diye söylüyorum." },
-            { "who": "anlatici", "text": "Kısa, sert bir boğuşma. Kartal'ın adamları yerde kaldı. Kartal ise ilk kez geri adım attı." },
-            { "who": "kartal", "text": "Bu iş burada bitmedi, Emir." }
-          ] },
-        { "loc": "garaj", "fx": ["rain", "dust"], "cam": "static", "mood": "dram",
+            {
+              "who": "emir",
+              "text": "Ustaya bir daha bu tonla konuşursan, buradan yürüyerek çıkamazsın."
+            },
+            {
+              "who": "kartal",
+              "text": "Vay. Çırak da konuşuyormuş. Adın ne senin?"
+            },
+            {
+              "who": "emir",
+              "text": "Emir. Unutma diye söylüyorum."
+            },
+            {
+              "who": "anlatici",
+              "text": "Kısa, sert bir boğuşma. Kartal'ın adamları yerde kaldı. Kartal ise ilk kez geri adım attı."
+            },
+            {
+              "who": "kartal",
+              "text": "Bu iş burada bitmedi, Emir."
+            }
+          ]
+        },
+        {
+          "loc": "garaj",
+          "fx": [
+            "rain",
+            "dust"
+          ],
+          "cam": "static",
+          "mood": "dram",
           "shot": "Nuri sits on an old tire, trembling, pulling a faded photograph from his vest pocket",
           "lines": [
-            { "who": "nuri", "text": "Ne yaptın sen? Haldun'un adamına el kaldırdın!" },
-            { "who": "emir", "text": "Seni ezmelerine izin mi verseydim?" },
-            { "who": "nuri", "text": "Yirmi yıldır seni bu adamlardan saklıyorum Emir. Yirmi yıl!" },
-            { "who": "emir", "text": "Saklamak mı? Ne diyorsun usta?" }
-          ] },
-        { "loc": "garaj", "fx": ["dust"], "cam": "push", "mood": "dram",
+            {
+              "who": "nuri",
+              "text": "Ne yaptın sen? Haldun'un adamına el kaldırdın!"
+            },
+            {
+              "who": "emir",
+              "text": "Seni ezmelerine izin mi verseydim?"
+            },
+            {
+              "who": "nuri",
+              "text": "Yirmi yıldır seni bu adamlardan saklıyorum Emir. Yirmi yıl!"
+            },
+            {
+              "who": "emir",
+              "text": "Saklamak mı? Ne diyorsun usta?"
+            }
+          ]
+        },
+        {
+          "loc": "garaj",
+          "fx": [
+            "dust"
+          ],
+          "cam": "push",
+          "mood": "dram",
           "shot": "Close-up of an old photograph: a confident man in a 1990s suit holding a baby, Bosphorus behind them",
           "lines": [
-            { "who": "nuri", "text": "Bu adam Selim Karahan. Bir zamanlar Boğaz'ın efendisi. Herkes ona saygı duyardı." },
-            { "who": "nuri", "text": "Kucağındaki bebek de sensin." },
-            { "who": "emir", "text": "Babam... Babamın bir trafik kazasında öldüğünü söylemiştin." },
-            { "who": "nuri", "text": "Yalan söyledim. Babanı öldürdüler. Ve o gece onu satan adam, bugün onun tahtında oturuyor." },
-            { "who": "emir", "text": "Kim?" },
-            { "who": "nuri", "text": "Haldun Demirhan." }
-          ] },
-        { "loc": "bogaz", "fx": ["rain", "fog"], "cam": "tilt-up", "mood": "gerilim",
+            {
+              "who": "nuri",
+              "text": "Bu adam Selim Karahan. Bir zamanlar Boğaz'ın efendisi. Herkes ona saygı duyardı."
+            },
+            {
+              "who": "nuri",
+              "text": "Kucağındaki bebek de sensin."
+            },
+            {
+              "who": "emir",
+              "text": "Babam... Babamın bir trafik kazasında öldüğünü söylemiştin."
+            },
+            {
+              "who": "nuri",
+              "text": "Yalan söyledim. Babanı öldürdüler. Ve o gece onu satan adam, bugün onun tahtında oturuyor."
+            },
+            {
+              "who": "emir",
+              "text": "Kim?"
+            },
+            {
+              "who": "nuri",
+              "text": "Haldun Demirhan."
+            }
+          ]
+        },
+        {
+          "loc": "bogaz",
+          "fx": [
+            "rain",
+            "fog"
+          ],
+          "cam": "tilt-up",
+          "mood": "gerilim",
           "shot": "Emir stands alone on the wet pier facing the lit bridge, rain on his face, photograph in his fist",
           "lines": [
-            { "who": "anlatici", "text": "O gece Emir uyuyamadı. Boğaz'ın karşı kıyısında, ışıklar içindeki yalıya baktı." },
-            { "who": "nuri", "text": "Bir şey daha var. Baban ölmeden önce eski yalıda bir kasa bıraktı. Anahtarı Haldun arıyor. Yirmi yıldır." },
-            { "who": "emir", "text": "Haldun Demirhan. Yirmi yıl beklediysen, birkaç gün daha bekleyebilirsin." },
-            { "who": "emir", "text": "Geliyorum." }
-          ] }
+            {
+              "who": "anlatici",
+              "text": "O gece Emir uyuyamadı. Boğaz'ın karşı kıyısında, ışıklar içindeki yalıya baktı."
+            },
+            {
+              "who": "nuri",
+              "text": "Bir şey daha var. Baban ölmeden önce eski yalıda bir kasa bıraktı. Anahtarı Haldun arıyor. Yirmi yıldır."
+            },
+            {
+              "who": "emir",
+              "text": "Haldun Demirhan. Yirmi yıl beklediysen, birkaç gün daha bekleyebilirsin."
+            },
+            {
+              "who": "emir",
+              "text": "Geliyorum."
+            }
+          ]
+        }
       ]
     },
     {
-      "n": 2, "title": "Yanlış Kapı",
+      "n": 2,
+      "title": "Yanlış Kapı",
       "summary": "Emir, garson kılığında Demirhan yalısındaki galaya sızar. Terasta tanıştığı kadın, her şeyi değiştirecektir.",
       "scenes": [
-        { "loc": "gala", "fx": ["sparkle"], "cam": "pan-right", "mood": "gerilim",
+        {
+          "loc": "gala",
+          "fx": [
+            "sparkle"
+          ],
+          "cam": "pan-right",
+          "mood": "gerilim",
           "shot": "Emir in a white waiter jacket carries a silver tray through an elegant crowd, eyes scanning the room",
           "lines": [
-            { "who": "anlatici", "text": "Demirhan Holding'in yıllık galası. İstanbul'un bütün güçlü isimleri aynı salonda." },
-            { "who": "anlatici", "text": "Ve aralarında, gümüş tepsiyle dolaşan bir garson." },
-            { "who": "emir", "text": "Kasa burada değilse bile, anahtarın nerede olduğunu bilen biri mutlaka buradadır." }
-          ] },
-        { "loc": "gala", "fx": ["sparkle"], "cam": "push", "mood": "gerilim",
+            {
+              "who": "anlatici",
+              "text": "Demirhan Holding'in yıllık galası. İstanbul'un bütün güçlü isimleri aynı salonda."
+            },
+            {
+              "who": "anlatici",
+              "text": "Ve aralarında, gümüş tepsiyle dolaşan bir garson."
+            },
+            {
+              "who": "emir",
+              "text": "Kasa burada değilse bile, anahtarın nerede olduğunu bilen biri mutlaka buradadır."
+            }
+          ]
+        },
+        {
+          "loc": "gala",
+          "fx": [
+            "sparkle"
+          ],
+          "cam": "push",
+          "mood": "gerilim",
           "shot": "Haldun Demirhan raises a glass on a marble staircase, guests applauding below",
           "lines": [
-            { "who": "haldun", "text": "Bu şehir bana çok şey verdi dostlarım. Ben de ona sadakatimi verdim." },
-            { "who": "haldun", "text": "Sadakat... Bu dünyada satın alınamayan tek şey." },
-            { "who": "emir", "text": "Sadakat ha. Babamın sırtına sapladığın bıçağa da mı öyle diyorsun?" }
-          ] },
-        { "loc": "teras", "fx": ["fog"], "cam": "static", "mood": "romantik",
+            {
+              "who": "haldun",
+              "text": "Bu şehir bana çok şey verdi dostlarım. Ben de ona sadakatimi verdim."
+            },
+            {
+              "who": "haldun",
+              "text": "Sadakat... Bu dünyada satın alınamayan tek şey."
+            },
+            {
+              "who": "emir",
+              "text": "Sadakat ha. Babamın sırtına sapladığın bıçağa da mı öyle diyorsun?"
+            }
+          ]
+        },
+        {
+          "loc": "teras",
+          "fx": [
+            "fog"
+          ],
+          "cam": "static",
+          "mood": "romantik",
           "shot": "Defne leans on the marble balustrade alone, wind in her hair; Emir steps out with a tray",
           "lines": [
-            { "who": "defne", "text": "İçeride nefes alınmıyor, değil mi? Herkes gülümsüyor ama kimse samimi değil." },
-            { "who": "emir", "text": "Garsonlar gülümsemeyi zaten maaşla alır hanımefendi." },
-            { "who": "defne", "text": "Hanımefendi değil. Defne. Ve sen garson değilsin." },
-            { "who": "emir", "text": "Öyle mi? Neden?" },
-            { "who": "defne", "text": "Çünkü iki saattir tek bir kadeh taşımadın. Ama bütün kapıları ezberledin." }
-          ] },
-        { "loc": "teras", "fx": ["fog"], "cam": "push", "mood": "romantik",
+            {
+              "who": "defne",
+              "text": "İçeride nefes alınmıyor, değil mi? Herkes gülümsüyor ama kimse samimi değil."
+            },
+            {
+              "who": "emir",
+              "text": "Garsonlar gülümsemeyi zaten maaşla alır hanımefendi."
+            },
+            {
+              "who": "defne",
+              "text": "Hanımefendi değil. Defne. Ve sen garson değilsin."
+            },
+            {
+              "who": "emir",
+              "text": "Öyle mi? Neden?"
+            },
+            {
+              "who": "defne",
+              "text": "Çünkü iki saattir tek bir kadeh taşımadın. Ama bütün kapıları ezberledin."
+            }
+          ]
+        },
+        {
+          "loc": "teras",
+          "fx": [
+            "fog"
+          ],
+          "cam": "push",
+          "mood": "romantik",
           "shot": "Two-shot of Emir and Defne at the balustrade, city lights behind, a tense smile between them",
           "lines": [
-            { "who": "emir", "text": "Sen de bu partiye ait görünmüyorsun." },
-            { "who": "defne", "text": "Haklısın. Ama babamın partisinden kaçmak, sandığın kadar kolay değil." },
-            { "who": "emir", "text": "Baban?" },
-            { "who": "defne", "text": "Haldun Demirhan. Merdivendeki adam." },
-            { "who": "anlatici", "text": "Emir'in elindeki tepsi bir an titredi. Düşmanının kızı, ona gülümsüyordu." }
-          ] },
-        { "loc": "gala", "fx": [], "cam": "shake", "mood": "aksiyon",
+            {
+              "who": "emir",
+              "text": "Sen de bu partiye ait görünmüyorsun."
+            },
+            {
+              "who": "defne",
+              "text": "Haklısın. Ama babamın partisinden kaçmak, sandığın kadar kolay değil."
+            },
+            {
+              "who": "emir",
+              "text": "Baban?"
+            },
+            {
+              "who": "defne",
+              "text": "Haldun Demirhan. Merdivendeki adam."
+            },
+            {
+              "who": "anlatici",
+              "text": "Emir'in elindeki tepsi bir an titredi. Düşmanının kızı, ona gülümsüyordu."
+            }
+          ]
+        },
+        {
+          "loc": "gala",
+          "fx": [],
+          "cam": "shake",
+          "mood": "aksiyon",
           "shot": "Kartal stops in the doorway, recognizing Emir across the room, whispering into his earpiece",
           "lines": [
-            { "who": "kartal", "text": "Kapıları kapatın. Garaj çocuğu burada." },
-            { "who": "anlatici", "text": "Salonun bütün çıkışları, birer birer kapanmaya başladı." },
-            { "who": "emir", "text": "Lanet olsun." }
-          ] }
+            {
+              "who": "kartal",
+              "text": "Kapıları kapatın. Garaj çocuğu burada."
+            },
+            {
+              "who": "anlatici",
+              "text": "Salonun bütün çıkışları, birer birer kapanmaya başladı."
+            },
+            {
+              "who": "emir",
+              "text": "Lanet olsun."
+            }
+          ]
+        }
       ]
     },
     {
-      "n": 3, "title": "Kartal'ın Pençesi",
+      "n": 3,
+      "title": "Kartal'ın Pençesi",
       "summary": "Çatılarda nefes kesen bir kaçış. Emir'i kurtaran kişi, olmasını hiç beklemediği biridir.",
       "scenes": [
-        { "loc": "cati", "fx": ["rain"], "cam": "pan-left", "mood": "aksiyon",
+        {
+          "loc": "cati",
+          "fx": [
+            "rain"
+          ],
+          "cam": "pan-left",
+          "mood": "aksiyon",
           "shot": "Emir sprints across wet rooftop tiles, Galata Tower behind him, men with flashlights chasing",
           "lines": [
-            { "who": "anlatici", "text": "Emir mutfak kapısından kaçtı, yangın merdiveninden çatılara çıktı." },
-            { "who": "kartal", "text": "Kaçamazsın! Bu şehrin her çatısı bizim!" },
-            { "who": "emir", "text": "O zaman bu şehri benden iyi tanıman lazım." }
-          ] },
-        { "loc": "cati", "fx": ["rain", "flash"], "cam": "shake", "mood": "aksiyon",
+            {
+              "who": "anlatici",
+              "text": "Emir mutfak kapısından kaçtı, yangın merdiveninden çatılara çıktı."
+            },
+            {
+              "who": "kartal",
+              "text": "Kaçamazsın! Bu şehrin her çatısı bizim!"
+            },
+            {
+              "who": "emir",
+              "text": "O zaman bu şehri benden iyi tanıman lazım."
+            }
+          ]
+        },
+        {
+          "loc": "cati",
+          "fx": [
+            "rain",
+            "flash"
+          ],
+          "cam": "shake",
+          "mood": "aksiyon",
           "shot": "Emir leaps between two buildings, landing hard, Kartal stopping at the edge",
           "lines": [
-            { "who": "anlatici", "text": "İki bina arasındaki boşluk, üç metre. Aşağısı, karanlık bir sokak." },
-            { "who": "emir", "text": "Ustam derdi ki: korkuyorsan, hızlı koş." },
-            { "who": "kartal", "text": "Ara sokaklara inin! Çıkış yolunu kapatın!" }
-          ] },
-        { "loc": "araba", "fx": ["rain"], "cam": "static", "mood": "gerilim",
+            {
+              "who": "anlatici",
+              "text": "İki bina arasındaki boşluk, üç metre. Aşağısı, karanlık bir sokak."
+            },
+            {
+              "who": "emir",
+              "text": "Ustam derdi ki: korkuyorsan, hızlı koş."
+            },
+            {
+              "who": "kartal",
+              "text": "Ara sokaklara inin! Çıkış yolunu kapatın!"
+            }
+          ]
+        },
+        {
+          "loc": "araba",
+          "fx": [
+            "rain"
+          ],
+          "cam": "static",
+          "mood": "gerilim",
           "shot": "A car screeches to a stop in an alley, passenger door flung open, Defne at the wheel",
           "lines": [
-            { "who": "defne", "text": "Bin! Çabuk!" },
-            { "who": "emir", "text": "Sen? Neden yardım ediyorsun?" },
-            { "who": "defne", "text": "Kartal'ın birini kovaladığını gördüm. O adamın kovaladığı herkes, benim için masumdur." }
-          ] },
-        { "loc": "araba", "fx": ["rain"], "cam": "push", "mood": "romantik",
+            {
+              "who": "defne",
+              "text": "Bin! Çabuk!"
+            },
+            {
+              "who": "emir",
+              "text": "Sen? Neden yardım ediyorsun?"
+            },
+            {
+              "who": "defne",
+              "text": "Kartal'ın birini kovaladığını gördüm. O adamın kovaladığı herkes, benim için masumdur."
+            }
+          ]
+        },
+        {
+          "loc": "araba",
+          "fx": [
+            "rain"
+          ],
+          "cam": "push",
+          "mood": "romantik",
           "shot": "Inside the car, streetlights sliding across their faces, Defne glances at Emir",
           "lines": [
-            { "who": "defne", "text": "Babamın işlerini araştırıyorum. Avukatım. Holding'in hesaplarında açıklanamayan paralar var." },
-            { "who": "emir", "text": "Kendi babana karşı mı?" },
-            { "who": "defne", "text": "Gerçeğe karşı değil. Gerçek neyse, onun yanındayım." },
-            { "who": "emir", "text": "Peki ya gerçek, sandığından çok daha karanlıksa?" },
-            { "who": "defne", "text": "O zaman karanlıkta da yürümeyi öğrenirim." }
-          ] },
-        { "loc": "bogaz", "fx": ["fog"], "cam": "tilt-up", "mood": "gerilim",
+            {
+              "who": "defne",
+              "text": "Babamın işlerini araştırıyorum. Avukatım. Holding'in hesaplarında açıklanamayan paralar var."
+            },
+            {
+              "who": "emir",
+              "text": "Kendi babana karşı mı?"
+            },
+            {
+              "who": "defne",
+              "text": "Gerçeğe karşı değil. Gerçek neyse, onun yanındayım."
+            },
+            {
+              "who": "emir",
+              "text": "Peki ya gerçek, sandığından çok daha karanlıksa?"
+            },
+            {
+              "who": "defne",
+              "text": "O zaman karanlıkta da yürümeyi öğrenirim."
+            }
+          ]
+        },
+        {
+          "loc": "bogaz",
+          "fx": [
+            "fog"
+          ],
+          "cam": "tilt-up",
+          "mood": "gerilim",
           "shot": "Emir standing on the pier reading a message on his phone, his face lit by the screen, horror rising",
           "lines": [
-            { "who": "anlatici", "text": "Defne onu Karaköy'de bıraktı. Tam o sırada telefon titredi." },
-            { "who": "kartal", "text": "Ustanı bizde. Anahtarı getir. Yarın gece, eski depo. Yalnız gel." },
-            { "who": "emir", "text": "Nuri Usta..." }
-          ] }
+            {
+              "who": "anlatici",
+              "text": "Defne onu Karaköy'de bıraktı. Tam o sırada telefon titredi."
+            },
+            {
+              "who": "kartal",
+              "text": "Ustanı bizde. Anahtarı getir. Yarın gece, eski depo. Yalnız gel."
+            },
+            {
+              "who": "emir",
+              "text": "Nuri Usta..."
+            }
+          ]
+        }
       ]
     },
     {
-      "n": 4, "title": "Depo",
+      "n": 4,
+      "title": "Depo",
       "summary": "Haldun Demirhan ile ilk yüzleşme. Pazarlık masasında, kimsenin bilmediği bir itiraf.",
       "scenes": [
-        { "loc": "depo", "fx": ["dust"], "cam": "push", "mood": "gerilim",
+        {
+          "loc": "depo",
+          "fx": [
+            "dust"
+          ],
+          "cam": "push",
+          "mood": "gerilim",
           "shot": "Emir walks slowly into a vast dark warehouse, beams of light cutting through dust",
           "lines": [
-            { "who": "anlatici", "text": "Eski liman deposu. Yirmi yıl önce Selim Karahan'ın son görüldüğü yer." },
-            { "who": "emir", "text": "Geldim. Usta nerede?" },
-            { "who": "haldun", "text": "Ustan iyi. Bir sandalyede oturuyor, çay bile içti. Ben barbar değilim, evlat." }
-          ] },
-        { "loc": "depo", "fx": ["dust"], "cam": "static", "mood": "dram",
+            {
+              "who": "anlatici",
+              "text": "Eski liman deposu. Yirmi yıl önce Selim Karahan'ın son görüldüğü yer."
+            },
+            {
+              "who": "emir",
+              "text": "Geldim. Usta nerede?"
+            },
+            {
+              "who": "haldun",
+              "text": "Ustan iyi. Bir sandalyede oturuyor, çay bile içti. Ben barbar değilim, evlat."
+            }
+          ]
+        },
+        {
+          "loc": "depo",
+          "fx": [
+            "dust"
+          ],
+          "cam": "static",
+          "mood": "dram",
           "shot": "Haldun steps out of the shadows into a beam of light, hands behind his back, studying Emir's face",
           "lines": [
-            { "who": "haldun", "text": "Gözlerin... Selim'in gözleri. Garajdaki çocuğun kim olduğunu o an anladım." },
-            { "who": "emir", "text": "Demek beni tanıdın. Öyleyse neden burada olduğumu da biliyorsun." },
-            { "who": "haldun", "text": "Anahtarı istiyorum. Sen de ustanı. Basit bir takas." },
-            { "who": "emir", "text": "Babamı öldürdüğün gibi basit mi?" }
-          ] },
-        { "loc": "depo", "fx": ["dust"], "cam": "push", "mood": "dram",
+            {
+              "who": "haldun",
+              "text": "Gözlerin... Selim'in gözleri. Garajdaki çocuğun kim olduğunu o an anladım."
+            },
+            {
+              "who": "emir",
+              "text": "Demek beni tanıdın. Öyleyse neden burada olduğumu da biliyorsun."
+            },
+            {
+              "who": "haldun",
+              "text": "Anahtarı istiyorum. Sen de ustanı. Basit bir takas."
+            },
+            {
+              "who": "emir",
+              "text": "Babamı öldürdüğün gibi basit mi?"
+            }
+          ]
+        },
+        {
+          "loc": "depo",
+          "fx": [
+            "dust"
+          ],
+          "cam": "push",
+          "mood": "dram",
           "shot": "Extreme close-up of Haldun, a crack in his composure, eyes glistening",
           "lines": [
-            { "who": "haldun", "text": "Babanı ben öldürmedim." },
-            { "who": "emir", "text": "Yalan!" },
-            { "who": "haldun", "text": "Selim benim kardeşimdi. O gece biri bize ihanet etti. Onu kurtarmaya geldiğimde, çok geçti." },
-            { "who": "haldun", "text": "Kasadaki şey, o haini gösteriyor. Ben de yirmi yıldır o yüzden arıyorum." }
-          ] },
-        { "loc": "depo", "fx": ["flash"], "cam": "shake", "mood": "aksiyon",
+            {
+              "who": "haldun",
+              "text": "Babanı ben öldürmedim."
+            },
+            {
+              "who": "emir",
+              "text": "Yalan!"
+            },
+            {
+              "who": "haldun",
+              "text": "Selim benim kardeşimdi. O gece biri bize ihanet etti. Onu kurtarmaya geldiğimde, çok geçti."
+            },
+            {
+              "who": "haldun",
+              "text": "Kasadaki şey, o haini gösteriyor. Ben de yirmi yıldır o yüzden arıyorum."
+            }
+          ]
+        },
+        {
+          "loc": "depo",
+          "fx": [
+            "flash"
+          ],
+          "cam": "shake",
+          "mood": "aksiyon",
           "shot": "A door slams open, Defne bursts in, out of breath, Kartal's men turning toward her",
           "lines": [
-            { "who": "defne", "text": "Baba! Ne yapıyorsun burada?" },
-            { "who": "haldun", "text": "Defne? Seni buraya kim getirdi?" },
-            { "who": "defne", "text": "Kartal'ın adamlarından biri ağzından kaçırdı. Bir adam kaçırmışsınız!" },
-            { "who": "anlatici", "text": "Defne, Emir'e döndü. Ve babasının ağzından çıkan ismi duydu." },
-            { "who": "haldun", "text": "Bu çocuk Emir Karahan, kızım. Selim Karahan'ın oğlu." }
-          ] },
-        { "loc": "depo", "fx": ["dust"], "cam": "pan-right", "mood": "dram",
+            {
+              "who": "defne",
+              "text": "Baba! Ne yapıyorsun burada?"
+            },
+            {
+              "who": "haldun",
+              "text": "Defne? Seni buraya kim getirdi?"
+            },
+            {
+              "who": "defne",
+              "text": "Kartal'ın adamlarından biri ağzından kaçırdı. Bir adam kaçırmışsınız!"
+            },
+            {
+              "who": "anlatici",
+              "text": "Defne, Emir'e döndü. Ve babasının ağzından çıkan ismi duydu."
+            },
+            {
+              "who": "haldun",
+              "text": "Bu çocuk Emir Karahan, kızım. Selim Karahan'ın oğlu."
+            }
+          ]
+        },
+        {
+          "loc": "depo",
+          "fx": [
+            "dust"
+          ],
+          "cam": "pan-right",
+          "mood": "dram",
           "shot": "Defne stares at Emir, hurt and betrayed; Nuri is led out unharmed behind them",
           "lines": [
-            { "who": "defne", "text": "Bana kim olduğunu söylemedin." },
-            { "who": "emir", "text": "Söyleseydim, bana yardım eder miydin?" },
-            { "who": "defne", "text": "Bunu hiçbir zaman öğrenemeyeceğiz artık." },
-            { "who": "haldun", "text": "Ustanı al ve git. Üç günün var. Anahtar gelmezse, bir dahaki sefere bu kadar nazik olmam." }
-          ] }
+            {
+              "who": "defne",
+              "text": "Bana kim olduğunu söylemedin."
+            },
+            {
+              "who": "emir",
+              "text": "Söyleseydim, bana yardım eder miydin?"
+            },
+            {
+              "who": "defne",
+              "text": "Bunu hiçbir zaman öğrenemeyeceğiz artık."
+            },
+            {
+              "who": "haldun",
+              "text": "Ustanı al ve git. Üç günün var. Anahtar gelmezse, bir dahaki sefere bu kadar nazik olmam."
+            }
+          ]
+        }
       ]
     },
     {
-      "n": 5, "title": "Kasa",
+      "n": 5,
+      "title": "Kasa",
       "summary": "Terk edilmiş Karahan yalısında açılan kasa, Emir'in tüm hayatını alt üst eden bir ses kaydı saklıyor.",
       "scenes": [
-        { "loc": "eskiyali", "fx": ["dust", "fog"], "cam": "push", "mood": "gerilim",
+        {
+          "loc": "eskiyali",
+          "fx": [
+            "dust",
+            "fog"
+          ],
+          "cam": "push",
+          "mood": "gerilim",
           "shot": "Emir and Nuri enter the abandoned mansion, flashlight beams over furniture under white sheets",
           "lines": [
-            { "who": "anlatici", "text": "Karahan yalısı. Yirmi yıldır kimse buraya adım atmamıştı." },
-            { "who": "nuri", "text": "Burada büyüdün sen. İlk adımlarını şu salonda attın." },
-            { "who": "emir", "text": "Anahtar hiç kayıp değildi, değil mi usta? Hep sende miydi?" },
-            { "who": "nuri", "text": "Hep boynumdaydı. Haldun bulamasın diye." }
-          ] },
-        { "loc": "eskiyali", "fx": ["dust"], "cam": "static", "mood": "dram",
+            {
+              "who": "anlatici",
+              "text": "Karahan yalısı. Yirmi yıldır kimse buraya adım atmamıştı."
+            },
+            {
+              "who": "nuri",
+              "text": "Burada büyüdün sen. İlk adımlarını şu salonda attın."
+            },
+            {
+              "who": "emir",
+              "text": "Anahtar hiç kayıp değildi, değil mi usta? Hep sende miydi?"
+            },
+            {
+              "who": "nuri",
+              "text": "Hep boynumdaydı. Haldun bulamasın diye."
+            }
+          ]
+        },
+        {
+          "loc": "eskiyali",
+          "fx": [
+            "dust"
+          ],
+          "cam": "static",
+          "mood": "dram",
           "shot": "Defne appears at the doorway in her trench coat, moonlight behind her",
           "lines": [
-            { "who": "defne", "text": "Beni beklemeden mi açacaktınız?" },
-            { "who": "emir", "text": "Defne... Nasıl buldun burayı?" },
-            { "who": "defne", "text": "Avukatım, unuttun mu? Tapu kayıtları. Babam haklı mı değil mi, ben de bilmek istiyorum." }
-          ] },
-        { "loc": "eskiyali", "fx": ["dust"], "cam": "push", "mood": "gerilim",
+            {
+              "who": "defne",
+              "text": "Beni beklemeden mi açacaktınız?"
+            },
+            {
+              "who": "emir",
+              "text": "Defne... Nasıl buldun burayı?"
+            },
+            {
+              "who": "defne",
+              "text": "Avukatım, unuttun mu? Tapu kayıtları. Babam haklı mı değil mi, ben de bilmek istiyorum."
+            }
+          ]
+        },
+        {
+          "loc": "eskiyali",
+          "fx": [
+            "dust"
+          ],
+          "cam": "push",
+          "mood": "gerilim",
           "shot": "A hidden safe behind a painting swings open, revealing letters and an old cassette recorder",
           "lines": [
-            { "who": "anlatici", "text": "Kasanın içinde mektuplar ve eski bir kasetçalar vardı." },
-            { "who": "emir", "text": "Babamın el yazısı. Kaset de onun mu?" },
-            { "who": "anlatici", "text": "Emir düğmeye bastı. Cızırtıların arasında, bir telefon konuşması." }
-          ] },
-        { "loc": "eskiyali", "fx": ["dust", "flash"], "cam": "shake", "mood": "dram",
+            {
+              "who": "anlatici",
+              "text": "Kasanın içinde mektuplar ve eski bir kasetçalar vardı."
+            },
+            {
+              "who": "emir",
+              "text": "Babamın el yazısı. Kaset de onun mu?"
+            },
+            {
+              "who": "anlatici",
+              "text": "Emir düğmeye bastı. Cızırtıların arasında, bir telefon konuşması."
+            }
+          ]
+        },
+        {
+          "loc": "eskiyali",
+          "fx": [
+            "dust",
+            "flash"
+          ],
+          "cam": "shake",
+          "mood": "dram",
           "shot": "Emir slowly turns toward Nuri, the cassette still playing, his world collapsing",
           "lines": [
-            { "who": "anlatici", "text": "Kasetteki ses, onları ele veren adamın sesiydi. Yeri ve saati söylüyordu." },
-            { "who": "anlatici", "text": "Emir o sesi tanıyordu. Hayatı boyunca her sabah duyduğu sesti bu." },
-            { "who": "emir", "text": "Usta?" },
-            { "who": "nuri", "text": "Emir... Oğlum... Sana anlatacaktım." }
-          ] }
+            {
+              "who": "anlatici",
+              "text": "Kasetteki ses, onları ele veren adamın sesiydi. Yeri ve saati söylüyordu."
+            },
+            {
+              "who": "anlatici",
+              "text": "Emir o sesi tanıyordu. Hayatı boyunca her sabah duyduğu sesti bu."
+            },
+            {
+              "who": "emir",
+              "text": "Usta?"
+            },
+            {
+              "who": "nuri",
+              "text": "Emir... Oğlum... Sana anlatacaktım."
+            }
+          ]
+        }
       ]
     },
     {
-      "n": 6, "title": "Boğaz'da Şafak",
+      "n": 6,
+      "title": "Boğaz'da Şafak",
       "summary": "İtiraflar, adalet ve bir seçim. Sezon finali.",
       "scenes": [
-        { "loc": "mezarlik", "fx": ["fog"], "cam": "tilt-up", "mood": "dram",
+        {
+          "loc": "mezarlik",
+          "fx": [
+            "fog"
+          ],
+          "cam": "tilt-up",
+          "mood": "dram",
           "shot": "Dawn in the cypress cemetery, Nuri kneeling at Selim Karahan's grave, Emir standing behind him",
           "lines": [
-            { "who": "nuri", "text": "Karımı ve kızımı tehdit ettiler. Bana bir isim verdiler, bir yer ve bir saat istediler." },
-            { "who": "nuri", "text": "Selim'in yerini söyledim. Sadece korkutacaklarını sandım. Yemin ederim." },
-            { "who": "emir", "text": "Kim? Seni kim tehdit etti?" },
-            { "who": "nuri", "text": "O zaman on sekiz yaşında bir çocuktu. Ama emirleri o getirdi. Kartal'ın babası." }
-          ] },
-        { "loc": "mezarlik", "fx": ["fog"], "cam": "push", "mood": "dram",
+            {
+              "who": "nuri",
+              "text": "Karımı ve kızımı tehdit ettiler. Bana bir isim verdiler, bir yer ve bir saat istediler."
+            },
+            {
+              "who": "nuri",
+              "text": "Selim'in yerini söyledim. Sadece korkutacaklarını sandım. Yemin ederim."
+            },
+            {
+              "who": "emir",
+              "text": "Kim? Seni kim tehdit etti?"
+            },
+            {
+              "who": "nuri",
+              "text": "O zaman on sekiz yaşında bir çocuktu. Ama emirleri o getirdi. Kartal'ın babası."
+            }
+          ]
+        },
+        {
+          "loc": "mezarlik",
+          "fx": [
+            "fog"
+          ],
+          "cam": "push",
+          "mood": "dram",
           "shot": "Emir's hand trembling, then slowly helping Nuri up from the ground",
           "lines": [
-            { "who": "emir", "text": "Yirmi yıl. Beni büyüttün, bana baba oldun. Hepsi suçluluk muydu?" },
-            { "who": "nuri", "text": "Suçluluk bir yıl sürer evlat. Gerisi sevgiydi." },
-            { "who": "anlatici", "text": "Emir intikam yemini etmişti. Ama karşısındaki adam, ona yürümeyi öğreten adamdı." },
-            { "who": "emir", "text": "Polise ifade vereceksin usta. Her şeyi anlatacaksın. Bu benim intikamım." }
-          ] },
-        { "loc": "bogaz", "fx": ["fog", "flash"], "cam": "shake", "mood": "aksiyon",
+            {
+              "who": "emir",
+              "text": "Yirmi yıl. Beni büyüttün, bana baba oldun. Hepsi suçluluk muydu?"
+            },
+            {
+              "who": "nuri",
+              "text": "Suçluluk bir yıl sürer evlat. Gerisi sevgiydi."
+            },
+            {
+              "who": "anlatici",
+              "text": "Emir intikam yemini etmişti. Ama karşısındaki adam, ona yürümeyi öğreten adamdı."
+            },
+            {
+              "who": "emir",
+              "text": "Polise ifade vereceksin usta. Her şeyi anlatacaksın. Bu benim intikamım."
+            }
+          ]
+        },
+        {
+          "loc": "bogaz",
+          "fx": [
+            "fog",
+            "flash"
+          ],
+          "cam": "shake",
+          "mood": "aksiyon",
           "shot": "Police lights flash along the waterfront, Kartal is pushed into a car, Haldun watching from a distance",
           "lines": [
-            { "who": "anlatici", "text": "Defne'nin topladığı hesap kayıtları ve Nuri'nin ifadesi. Kartal, şafaktan önce gözaltına alındı." },
-            { "who": "kartal", "text": "Bunun bedelini ödeyeceksin Karahan! Babam seni bulacak!" },
-            { "who": "haldun", "text": "Yirmi yıl yanlış kişiden şüphelendim. Selim'in oğlu, benim yapamadığımı yaptı." }
-          ] },
-        { "loc": "safak", "fx": ["sparkle"], "cam": "push", "mood": "romantik",
+            {
+              "who": "anlatici",
+              "text": "Defne'nin topladığı hesap kayıtları ve Nuri'nin ifadesi. Kartal, şafaktan önce gözaltına alındı."
+            },
+            {
+              "who": "kartal",
+              "text": "Bunun bedelini ödeyeceksin Karahan! Babam seni bulacak!"
+            },
+            {
+              "who": "haldun",
+              "text": "Yirmi yıl yanlış kişiden şüphelendim. Selim'in oğlu, benim yapamadığımı yaptı."
+            }
+          ]
+        },
+        {
+          "loc": "safak",
+          "fx": [
+            "sparkle"
+          ],
+          "cam": "push",
+          "mood": "romantik",
           "shot": "Emir and Defne stand side by side on the pier at sunrise, seagulls overhead, hands almost touching",
           "lines": [
-            { "who": "defne", "text": "Babam suçsuz çıktı ama holding temiz değil. Benim davam daha yeni başlıyor." },
-            { "who": "emir", "text": "O zaman bir tamirciye ihtiyacın olabilir. Bozuk şeyleri onarmakta iyiyimdir." },
-            { "who": "defne", "text": "Kalpler de dahil mi?" },
-            { "who": "emir", "text": "Özellikle kalpler." }
-          ] },
-        { "loc": "safak", "fx": [], "cam": "static", "mood": "gerilim",
+            {
+              "who": "defne",
+              "text": "Babam suçsuz çıktı ama holding temiz değil. Benim davam daha yeni başlıyor."
+            },
+            {
+              "who": "emir",
+              "text": "O zaman bir tamirciye ihtiyacın olabilir. Bozuk şeyleri onarmakta iyiyimdir."
+            },
+            {
+              "who": "defne",
+              "text": "Kalpler de dahil mi?"
+            },
+            {
+              "who": "emir",
+              "text": "Özellikle kalpler."
+            }
+          ]
+        },
+        {
+          "loc": "safak",
+          "fx": [],
+          "cam": "static",
+          "mood": "gerilim",
           "shot": "Close-up of Emir's phone lighting up with an unknown number, his smile fading",
           "lines": [
-            { "who": "anlatici", "text": "Tam o sırada Emir'in telefonuna, bilinmeyen bir numaradan bir mesaj geldi." },
-            { "who": "anlatici", "text": "Mesajda tek bir cümle vardı: Babanın katilini gerçekten bulduğunu mu sanıyorsun?" },
-            { "who": "anlatici", "text": "Gölgedeki Varis. Birinci sezonun sonu." }
-          ] }
+            {
+              "who": "anlatici",
+              "text": "Tam o sırada Emir'in telefonuna, bilinmeyen bir numaradan bir mesaj geldi."
+            },
+            {
+              "who": "anlatici",
+              "text": "Mesajda tek bir cümle vardı: Babanın katilini gerçekten bulduğunu mu sanıyorsun?"
+            },
+            {
+              "who": "anlatici",
+              "text": "Gölgedeki Varis. Birinci sezonun sonu."
+            }
+          ]
+        }
       ]
     }
   ]
