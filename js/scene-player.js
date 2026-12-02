@@ -185,7 +185,9 @@ export class ScenePlayer {
       // 1) önceden üretilmiş doğal AI sesi
       if (voiceAudio && voiceFails < 3) {
         const fname = `e${this.ep.n}-s${this.sc + 1}-l${this.li + 1}.mp3`;
-        const url = this.voiceIdx?.has(fname) ? `assets/voice-gemini/${this.s.id}/${fname}` : `assets/voice/${this.s.id}/${fname}`;
+        // Gemini sesi yalnızca bölümün tüm replikleri hazırsa kullanılır (karakter sesi bölüm içinde değişmesin)
+        if (this.geminiEp === undefined) this.geminiEp = !!this.voiceIdx?.size && this.ep.scenes.every((sc, si) => sc.lines.every((_, li) => this.voiceIdx.has(`e${this.ep.n}-s${si + 1}-l${li + 1}.mp3`)));
+        const url = this.geminiEp ? `assets/voice-gemini/${this.s.id}/${fname}` : `assets/voice/${this.s.id}/${fname}`;
         const a = voiceAudio;
         a.onended = () => { voiceFails = 0; setTimeout(finish, 250); };
         a.onerror = () => { voiceFails++; a.onerror = null; ttsFallback(); };

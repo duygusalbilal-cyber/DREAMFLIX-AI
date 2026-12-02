@@ -57,6 +57,7 @@ def save_mp3(pcm, mime, path):
 
 model_i = 0
 made = 0
+fails429 = 0
 stop = False
 for e in s["episodes"]:
     for si, sc in enumerate(e["scenes"], 1):
@@ -81,6 +82,7 @@ for e in s["episodes"]:
                     pcm, mime = tts(MODELS[model_i], voice, prompt)
                     save_mp3(pcm, mime, path)
                     made += 1
+                    fails429 = 0
                     print(f"✓ {path} [{MODELS[model_i]}/{voice}]")
                     time.sleep(PAUSE)
                     break
@@ -90,8 +92,11 @@ for e in s["episodes"]:
                     if ex.code in (404, 400, 403):
                         model_i += 1  # bu model yok/izin yok → sıradaki
                     elif ex.code == 429:
-                        if "PerDay" in msg or "per day" in msg.lower():
-                            model_i += 1  # günlük kota bitti → başka model dene
+                        fails429 += 1
+                        if fails429 >= 3 or "quota" in msg.lower():
+                            print(f"  {MODELS[model_i]} kotası doldu → sonraki model")
+                            model_i += 1
+                            fails429 = 0
                         else:
                             time.sleep(30)
                     else:
