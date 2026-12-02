@@ -54,6 +54,7 @@ jobs:
         continue-on-error: true
         env:
           BUDGET_MIN: "35"
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
         run: for f in data/series/*.json; do python -u tools/gen_images.py "$(basename "$f" .json)"; done
       - name: Kaydet
         run: |

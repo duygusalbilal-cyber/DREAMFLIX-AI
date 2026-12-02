@@ -8,7 +8,8 @@ import json, os, sys, time, urllib.parse, urllib.request
 
 SERIES = sys.argv[1] if len(sys.argv) > 1 else "golgedeki-varis"
 OUT = f"assets/ai/{SERIES}"
-WAIT = 17
+KEY = os.environ.get("POLLINATIONS_KEY", "").strip()
+WAIT = 4 if KEY else 17
 BUDGET = float(os.environ.get("BUDGET_MIN", "35")) * 60
 START = time.time()
 os.makedirs(OUT, exist_ok=True)
@@ -32,10 +33,18 @@ def fetch(prompt, path, w, h, seed):
         print("var:", path)
         return False
     q = urllib.parse.quote(prompt[:1500], safe="")
-    url = f"https://image.pollinations.ai/prompt/{q}?width={w}&height={h}&seed={seed}&model=flux&nologo=true&enhance=false"
-    for attempt in range(2):
+    params = f"width={w}&height={h}&seed={seed}&model=flux&nologo=true&enhance=false"
+    if KEY:  # anahtarlı yeni uç nokta (logosuz, kota hesaba bağlı)
+        urls = [f"https://gen.pollinations.ai/image/{q}?{params}", f"https://image.pollinations.ai/prompt/{q}?{params}"]
+    else:
+        urls = [f"https://image.pollinations.ai/prompt/{q}?{params}"]
+    for attempt in range(2 * len(urls)):
+        url = urls[attempt % len(urls)]
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "dreamflix-ai-builder/1.0"})
+            headers = {"User-Agent": "dreamflix-ai-builder/1.0"}
+            if KEY:
+                headers["Authorization"] = f"Bearer {KEY}"
+            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=100) as r:
                 data = r.read()
                 ctype = r.headers.get("content-type", "")
@@ -45,7 +54,7 @@ def fetch(prompt, path, w, h, seed):
             print(f"✓ {path} ({len(data)//1024} KB)")
             return True
         except Exception as e:
-            print(f"  deneme {attempt + 1} başarısız: {e}")
+            print(f"  deneme {attempt + 1} başarısız ({url.split('/')[2]}): {e}")
             time.sleep(WAIT * 2)
     print("✗ üretilemedi:", path)
     return False
